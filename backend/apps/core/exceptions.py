@@ -6,6 +6,7 @@ from rest_framework.exceptions import AuthenticationFailed, NotAuthenticated, Va
 from rest_framework.views import exception_handler
 from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
 
+from apps.authorization.authorization_errors import TaskCompletionPolicyError
 from apps.core.responses import error_response
 
 
@@ -45,6 +46,13 @@ def custom_exception_handler(exc: Exception, context: dict[str, Any]):
         return error_response(
             message="Authentication credentials were missing, invalid, or expired.",
             status_code=status.HTTP_401_UNAUTHORIZED,
+        )
+
+    if isinstance(exc, TaskCompletionPolicyError):
+        return error_response(
+            message=exc.message,
+            errors=exc.errors,
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
         )
 
     response = exception_handler(exc, context)

@@ -12,7 +12,7 @@
 3. **DB setup** — MySQL 8 (`utf8mb4`) configuration via environment variables — *Completed (Phase 3)*
 4. **models** — 4 core tables (`User`, `Project`, `ProjectMember`, `Task`) with constraints, indexes, and migrations — *Completed (Phase 3)*
 5. **auth** — Custom `AbstractBaseUser` email login, Argon2 hashing, SimpleJWT + token blacklist, `/api/auth/*` — *Completed (Phase 4)*
-6. **PBAC** — Centralized `authorization/` module (`authorize(user, action, resource)`) with 7+ policies & policy tests; **no RBAC** (Phase 5)
+6. **PBAC** — Centralized `authorization/` module (`authorize(user, action, resource)`) with 7+ policies & policy tests; **no RBAC** — *Completed (Phase 5)*
 7. **project APIs** — Project CRUD, owner auto-membership in transaction, membership-scoped listing & details (Phase 6)
 8. **membership APIs** — Owner-only add/remove members, owner non-removable, unassign tasks on removal (Phase 6)
 9. **task APIs** — Task CRUD, assignee validation, completion policy, global search, filters & pagination (Phase 7)
@@ -70,18 +70,18 @@
 ### D. Authorization (Centralized PBAC — Zero RBAC)
 | ID | Requirement | Status | Target Phase |
 |----|-------------|--------|--------------|
-| PBAC-01 | No roles, groups, or role fields anywhere in models, serializers, views, or frontend | Pending | Phase 5 |
-| PBAC-02 | `apps/authorization/` module with `policy_engine.py`, `project_policies.py`, `task_policies.py`, `authorization_errors.py`, and action constants/enums | Pending | Phase 5 |
-| PBAC-03 | Central `authorize(user, action, resource)` invoked from service layer only (never scattered inline checks in views/serializers) | Pending | Phase 5 |
-| PBAC-04 | Policy 1 (`project:view`): `user` is a member of the project | Pending | Phase 5 |
-| PBAC-05 | Policy 2 (`project:update`): `user` is the project owner | Pending | Phase 5 |
-| PBAC-06 | Policy 3 (`project:delete`): `user` is the project owner | Pending | Phase 5 |
-| PBAC-07 | Policy 4 (`project:manage_members`): `user` is the project owner | Pending | Phase 5 |
-| PBAC-08 | Policy 5 (`task:create`): `user` is a member of the project | Pending | Phase 5 |
-| PBAC-09 | Policy 6 (`task:update`): `user` is the task creator OR the task assignee | Pending | Phase 5 |
-| PBAC-10 | Policy 7 (`task:delete`): `task.status == Todo` AND `user` is the project owner | Pending | Phase 5 |
-| PBAC-11 | Policy 8 (`task:complete`): task has an `assignee` AND non-empty `title` + `description` (clear `400`/`422` validation failure) | Pending | Phase 5 |
-| PBAC-12 | Complete PBAC unit test matrix (all Allow & Deny scenarios) | Pending | Phase 5 & 13 |
+| PBAC-01 | No roles, groups, or role fields anywhere in models, serializers, views, or frontend | Completed | Phase 5 |
+| PBAC-02 | `apps/authorization/` module with `policy_engine.py`, `project_policies.py`, `task_policies.py`, `authorization_errors.py`, and action constants/enums | Completed | Phase 5 |
+| PBAC-03 | Central `authorize(user, action, resource)` invoked from service layer only (never scattered inline checks in views/serializers) | Completed | Phase 5 |
+| PBAC-04 | Policy 1 (`project:view`): `user` is a member of the project | Completed | Phase 5 |
+| PBAC-05 | Policy 2 (`project:update`): `user` is the project owner | Completed | Phase 5 |
+| PBAC-06 | Policy 3 (`project:delete`): `user` is the project owner | Completed | Phase 5 |
+| PBAC-07 | Policy 4 (`project:manage_members`): `user` is the project owner | Completed | Phase 5 |
+| PBAC-08 | Policy 5 (`task:create`): `user` is a member of the project | Completed | Phase 5 |
+| PBAC-09 | Policy 6 (`task:update`): `user` is the task creator OR the task assignee | Completed | Phase 5 |
+| PBAC-10 | Policy 7 (`task:delete`): `task.status == Todo` AND `user` is the project owner | Completed | Phase 5 |
+| PBAC-11 | Policy 8 (`task:complete`): task has an `assignee` AND non-empty `title` + `description` (clear `400`/`422` validation failure) | Completed | Phase 5 |
+| PBAC-12 | Complete PBAC unit test matrix (all Allow & Deny scenarios) | Completed | Phase 5 & 13 |
 
 ### E. Frontend (React + Vite + Tailwind + `unslop` + 3D Modeling)
 | ID | Requirement | Status | Target Phase |
