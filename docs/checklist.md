@@ -15,7 +15,7 @@
 6. **PBAC** — Centralized `authorization/` module (`authorize(user, action, resource)`) with 7+ policies & policy tests; **no RBAC** — *Completed (Phase 5)*
 7. **project APIs** — Project CRUD, owner auto-membership in transaction, membership-scoped listing & details — *Completed (Phase 6)*
 8. **membership APIs** — Owner-only add/remove members, owner non-removable, unassign tasks on removal — *Completed (Phase 6)*
-9. **task APIs** — Task CRUD, assignee validation, completion policy, global search, filters & pagination (Phase 7)
+9. **task APIs** — Task CRUD, assignee validation, completion policy, global search, filters & pagination — *Completed (Phase 7)*
 10. **API testing** — Consistent response envelope, centralized `EXCEPTION_HANDLER`, structured logging, `drf-spectacular` (`/api/docs/`, `/api/redoc/`) (Phase 8)
 11. **React frontend** — Vite + React + Tailwind + React Router + Axios interceptors, `unslop` UI integration, interactive 3D modeling where informative (Phase 9)
 12. **dashboard integration** — User-scoped `GET /api/dashboard/stats` & dashboard UI integration (Phase 10)
@@ -59,12 +59,12 @@
 |----|-------------|--------|--------------|
 | TASK-01 | `Task` model: `id`, `project` (FK, indexed), `title`, `description`, `created_by` (FK), `assignee` (FK, nullable, indexed), `priority` (`Low`/`Medium`/`High`, indexed), `status` (`Todo`/`In Progress`/`Completed`, indexed), `due_date`, `created_at`, `updated_at` | Completed | Phase 3 |
 | TASK-02 | Enforce `Status` (`Todo`, `In Progress`, `Completed`) and `Priority` (`Low`, `Medium`, `High`) via Django `TextChoices` + DB-level `CheckConstraint`s | Completed | Phase 3 |
-| TASK-03 | `POST /api/projects/{id}/tasks` — project member only; default status `Todo`; `created_by = request.user`; validate priority & ensure assignee (if provided) is a member of the project | Pending | Phase 7 |
-| TASK-04 | `GET /api/projects/{id}/tasks` — list tasks in project (member-only) | Pending | Phase 7 |
-| TASK-05 | `GET /api/tasks/{id}` — retrieve task (`404` for non-members of the parent project) | Pending | Phase 7 |
-| TASK-06 | `PUT/PATCH /api/tasks/{id}` — allowed for task creator OR task assignee (`403` otherwise); validate assignee is project member; enforce completion policy (`assignee` non-null + non-empty `title` & `description`) with clear `400`/`422` when moving to `Completed` | Pending | Phase 7 |
-| TASK-07 | `DELETE /api/tasks/{id}` — allowed ONLY when `task.status == Todo` AND `user == project.owner` | Pending | Phase 7 |
-| TASK-08 | `GET /api/tasks?search=&status=&priority=&project_id=&page=&limit=` — combined filters, search on `title` + `description`, strictly scoped to user's projects, paginated (`tasks`, `current_page`, `page_size`, `total_records`, `total_pages`), validated query params | Pending | Phase 7 |
+| TASK-03 | `POST /api/projects/{id}/tasks` — project member only; default status `Todo`; `created_by = request.user`; validate priority & ensure assignee (if provided) is a member of the project | Completed | Phase 7 |
+| TASK-04 | `GET /api/projects/{id}/tasks` — list tasks in project (member-only) | Completed | Phase 7 |
+| TASK-05 | `GET /api/tasks/{id}` — retrieve task (`404` for non-members of the parent project) | Completed | Phase 7 |
+| TASK-06 | `PUT/PATCH /api/tasks/{id}` — allowed for task creator OR task assignee (`403` otherwise); validate assignee is project member; enforce completion policy (`assignee` non-null + non-empty `title` & `description`) with clear `400`/`422` when moving to `Completed` | Completed | Phase 7 |
+| TASK-07 | `DELETE /api/tasks/{id}` — allowed ONLY when `task.status == Todo` AND `user == project.owner` | Completed | Phase 7 |
+| TASK-08 | `GET /api/tasks?search=&status=&priority=&project_id=&page=&limit=` — combined filters, search on `title` + `description`, strictly scoped to user's projects, paginated (`tasks`, `current_page`, `page_size`, `total_records`, `total_pages`), validated query params | Completed | Phase 7 |
 | TASK-09 | `GET /api/dashboard/stats` — user-scoped `total_projects`, `active_projects` (projects with ≥ 1 task ≠ `Completed`), `total_tasks`, `completed_tasks`, `pending_tasks` (tasks ≠ `Completed`) via efficient aggregates | Pending | Phase 10 |
 
 ### D. Authorization (Centralized PBAC — Zero RBAC)
