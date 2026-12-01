@@ -1,12 +1,58 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { FolderKanban, Plus, Users } from "lucide-react";
+import { FolderKanban, GripVertical, Plus, Upload, Users } from "lucide-react";
 import { EmptyState } from "../components/EmptyState";
 import { ErrorBanner } from "../components/ErrorBanner";
 import { LoadingSkeleton } from "../components/LoadingSkeleton";
 import { Modal } from "../components/Modal";
 import { projectService } from "../services/projectService";
 import { extractApiError, formatDate } from "../utils/formatters";
+
+const PROJECT_BLUEPRINTS = [
+  {
+    id: "api-service",
+    name: "Core API Service",
+    description: "REST endpoints, schema validation, authentication, and integration tests.",
+  },
+  {
+    id: "ui-release",
+    name: "Frontend Release",
+    description: "Component architecture, responsive views, and accessibility verification.",
+  },
+  {
+    id: "qa-audit",
+    name: "Security & QA Audit",
+    description: "Policy checks, regression testing, and release readiness review.",
+  },
+];
+
+async function parseDroppedProjectFile(file) {
+  const raw = await file.text();
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    throw new Error("Dropped file is empty.");
+  }
+
+  if (file.name.toLowerCase().endsWith(".json")) {
+    const parsed = JSON.parse(trimmed);
+    const name = String(parsed.name || "").trim();
+    if (!name) {
+      throw new Error("JSON file must include a non-empty 'name' field.");
+    }
+    return {
+      name,
+      description: String(parsed.description || "").trim(),
+    };
+  }
+
+  const lines = trimmed.split(/\r?\n/).map((line) => line.trim());
+  const firstLine = lines[0].replace(/^#+\s*/, "").trim();
+  if (!firstLine) {
+    throw new Error("Could not extract a project name from the dropped file.");
+  }
+  const rest = lines.slice(1).join("\n").trim();
+  return { name: firstLine.slice(0, 200), description: rest };
+}
 
 export function ProjectsPage() {
   const [projects, setProjects] = useState([]);
@@ -18,6 +64,11 @@ export function ProjectsPage() {
   const [description, setDescription] = useState("");
   const [formError, setFormError] = useState("");
   const [creating, setCreating] = useState(false);
+
+  const [dropActive, setDropActive] = useState(false);
+  const [modalDropActive, setModalDropActive] = useState(false);
+  const [dropCreating, setDropCreating] = useState(false);
+  const fileInputRef = useRef(null);
 
   const loadProjects = useCallback(async () => {
     setLoading(true);
@@ -36,6 +87,12 @@ export function ProjectsPage() {
     loadProjects();
   }, [loadProjects]);
 
+  async function createAndPrependProject(payload) {
+    const created = await projectService.createProject(payload);
+    setProjects((prev) => [created, ...prev]);
+    return created;
+  }
+
   async function handleCreate(e) {
     e.preventDefault();
     setFormError("");
@@ -46,11 +103,10 @@ export function ProjectsPage() {
 
     setCreating(true);
     try {
-      const created = await projectService.createProject({
+      await createAndPrependProject({
         name: name.trim(),
         description: description.trim(),
       });
-      setProjects((prev) => [created, ...prev]);
       setName("");
       setDescription("");
       setCreateOpen(false);
@@ -58,6 +114,79 @@ export function ProjectsPage() {
       setFormError(extractApiError(err, "Failed to create project."));
     } finally {
       setCreating(false);
+    }
+  }
+
+  function handleBlueprintDragStart(e, blueprint) {
+    e.dataTransfer.setData("application/x-arth-blueprint", JSON.stringify(blueprint));
+    e.dataTransfer.effectAllowed = "copy";
+  }
+
+  async function extractDropPayload(e) {
+    const blueprintRaw = e.dataTransfer.getData("application/x-arth-blueprint");
+    if (blueprintRaw) {
+      const bp = JSON.parse(blueprintRaw);
+      return { name: bp.name, description: bp.description };
+    }
+
+    const file = e.dataTransfer.files?.[0];
+    if (file) {
+      return parseDroppedProjectFile(file);
+    }
+
+    const plainText = e.dataTransfer.getData("text/plain")?.trim();
+    if (plainText) {
+      const lines = plainText.split(/\r?\n/);
+      return {
+        name: lines[0].trim().slice(0, 200),
+        description: lines.slice(1).join("\n").trim(),
+      };
+    }
+
+    throw new Error("Drop a blueprint card, a .json/.txt/.md file, or text to add a project.");
+  }
+
+  async function handleWorkspaceDrop(e) {
+    e.preventDefault();
+    setDropActive(false);
+    setError("");
+    setDropCreating(true);
+    try {
+      const payload = await extractDropPayload(e);
+      await createAndPrependProject(payload);
+    } catch (err) {
+      setError(err?.response ? extractApiError(err, "Failed to create project.") : err.message);
+    } finally {
+      setDropCreating(false);
+    }
+  }
+
+  async function handleModalDrop(e) {
+    e.preventDefault();
+    setModalDropActive(false);
+    setFormError("");
+    try {
+      const payload = await extractDropPayload(e);
+      setName(payload.name);
+      setDescription(payload.description);
+    } catch (err) {
+      setFormError(err.message || "Unable to read dropped item.");
+    }
+  }
+
+  async function handleFileSelect(e) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setError("");
+    setDropCreating(true);
+    try {
+      const payload = await parseDroppedProjectFile(file);
+      await createAndPrependProject(payload);
+    } catch (err) {
+      setError(err?.response ? extractApiError(err, "Failed to create project.") : err.message);
+    } finally {
+      setDropCreating(false);
     }
   }
 
@@ -83,6 +212,75 @@ export function ProjectsPage() {
         </button>
       </div>
 
+      {/* Drag-and-drop project creation zone */}
+      <section className="rounded-2xl border border-[#171717]/8 bg-white p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-sm font-medium text-[#171717]">Quick add via drag and drop</h2>
+            <p className="text-xs text-[#737373]">
+              Drag a starter blueprint or drop a .json, .md, or .txt project spec file
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {PROJECT_BLUEPRINTS.map((bp) => (
+              <button
+                key={bp.id}
+                type="button"
+                draggable
+                onDragStart={(e) => handleBlueprintDragStart(e, bp)}
+                onClick={() => {
+                  setName(bp.name);
+                  setDescription(bp.description);
+                  setFormError("");
+                  setCreateOpen(true);
+                }}
+                className="h-8 px-2.5 rounded-lg border border-[#171717]/10 bg-[#fafafa] text-xs font-medium text-[#171717] inline-flex items-center gap-1.5 cursor-grab active:cursor-grabbing hover:bg-[#f4f4f5] transition-colors duration-150 ease-arth"
+              >
+                <GripVertical size={13} strokeWidth={1.5} className="text-[#737373]" />
+                <span>{bp.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDropActive(true);
+          }}
+          onDragLeave={() => setDropActive(false)}
+          onDrop={handleWorkspaceDrop}
+          onClick={() => fileInputRef.current?.click()}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              fileInputRef.current?.click();
+            }
+          }}
+          className={`rounded-xl border border-dashed px-4 py-5 flex flex-col sm:flex-row items-center justify-center gap-3 text-center cursor-pointer transition-colors duration-150 ease-arth ${
+            dropActive
+              ? "border-[#2563eb] bg-[#eff6ff]/70 text-[#1d4ed8]"
+              : "border-[#171717]/15 bg-[#fafafa] text-[#525252] hover:bg-[#f4f4f5]/70"
+          }`}
+        >
+          <Upload size={16} strokeWidth={1.5} className="shrink-0" />
+          <span className="text-xs font-medium">
+            {dropCreating
+              ? "Creating project..."
+              : "Drop a blueprint card or project file (.json, .md, .txt) here to create a project"}
+          </span>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".json,.md,.txt,application/json,text/plain,text/markdown"
+            onChange={handleFileSelect}
+            className="hidden"
+          />
+        </div>
+      </section>
+
       {error && <ErrorBanner message={error} onDismiss={() => setError("")} />}
 
       {loading ? (
@@ -91,7 +289,7 @@ export function ProjectsPage() {
         <EmptyState
           icon={FolderKanban}
           title="No projects yet"
-          description="Create a project to start tracking tasks and collaborating with team members."
+          description="Create a project using the button above or drag and drop a blueprint into the quick-add zone."
           action={
             <button
               type="button"
@@ -148,6 +346,22 @@ export function ProjectsPage() {
       <Modal open={createOpen} onClose={() => setCreateOpen(false)} title="Create project">
         <form onSubmit={handleCreate} className="space-y-4" noValidate>
           {formError && <ErrorBanner message={formError} onDismiss={() => setFormError("")} />}
+
+          <div
+            onDragOver={(e) => {
+              e.preventDefault();
+              setModalDropActive(true);
+            }}
+            onDragLeave={() => setModalDropActive(false)}
+            onDrop={handleModalDrop}
+            className={`rounded-lg border border-dashed px-3 py-3 text-xs text-center transition-colors duration-150 ease-arth ${
+              modalDropActive
+                ? "border-[#2563eb] bg-[#eff6ff]/70 text-[#1d4ed8]"
+                : "border-[#171717]/15 bg-[#fafafa] text-[#737373]"
+            }`}
+          >
+            Drop a .json, .md, or .txt file here to prefill fields
+          </div>
 
           <div>
             <label htmlFor="proj-name" className="block text-xs font-medium text-[#525252] mb-1.5">
