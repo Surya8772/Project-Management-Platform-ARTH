@@ -13,8 +13,8 @@
 4. **models** — 4 core tables (`User`, `Project`, `ProjectMember`, `Task`) with constraints, indexes, and migrations — *Completed (Phase 3)*
 5. **auth** — Custom `AbstractBaseUser` email login, Argon2 hashing, SimpleJWT + token blacklist, `/api/auth/*` — *Completed (Phase 4)*
 6. **PBAC** — Centralized `authorization/` module (`authorize(user, action, resource)`) with 7+ policies & policy tests; **no RBAC** — *Completed (Phase 5)*
-7. **project APIs** — Project CRUD, owner auto-membership in transaction, membership-scoped listing & details (Phase 6)
-8. **membership APIs** — Owner-only add/remove members, owner non-removable, unassign tasks on removal (Phase 6)
+7. **project APIs** — Project CRUD, owner auto-membership in transaction, membership-scoped listing & details — *Completed (Phase 6)*
+8. **membership APIs** — Owner-only add/remove members, owner non-removable, unassign tasks on removal — *Completed (Phase 6)*
 9. **task APIs** — Task CRUD, assignee validation, completion policy, global search, filters & pagination (Phase 7)
 10. **API testing** — Consistent response envelope, centralized `EXCEPTION_HANDLER`, structured logging, `drf-spectacular` (`/api/docs/`, `/api/redoc/`) (Phase 8)
 11. **React frontend** — Vite + React + Tailwind + React Router + Axios interceptors, `unslop` UI integration, interactive 3D modeling where informative (Phase 9)
@@ -45,14 +45,14 @@
 |----|-------------|--------|--------------|
 | PROJ-01 | `Project` model: `id`, `name`, `description`, `owner` (FK `User`, indexed), `created_at`, `updated_at` | Completed | Phase 3 |
 | PROJ-02 | `ProjectMember` model: `id`, `project` (FK, indexed), `user` (FK, indexed), `joined_at`, `UNIQUE(project, user)` | Completed | Phase 3 |
-| PROJ-03 | `POST /api/projects` — create project and automatically add owner as `ProjectMember` in a single atomic DB transaction | Pending | Phase 6 |
-| PROJ-04 | `GET /api/projects` — list only projects where the authenticated user is a `ProjectMember` (never expose other projects) | Pending | Phase 6 |
-| PROJ-05 | `GET /api/projects/{id}` — retrieve project details with members and task summary (`404` for non-members to hide existence) | Pending | Phase 6 |
-| PROJ-06 | `PUT /api/projects/{id}` — owner-only update (`403` for non-owner members, `404` for non-members) | Pending | Phase 6 |
-| PROJ-07 | `DELETE /api/projects/{id}` — owner-only delete with `CASCADE` to memberships and tasks | Pending | Phase 6 |
-| PROJ-08 | `POST /api/projects/{id}/members` — owner-only add member by `user_id` or `email`; user must exist (`404`); duplicate member → `409` | Pending | Phase 6 |
-| PROJ-09 | `GET /api/projects/{id}/members` — member-accessible list of project members | Pending | Phase 6 |
-| PROJ-10 | `DELETE /api/projects/{id}/members/{user_id}` — owner-only remove member; project owner can never be removed; unassign removed member's tasks in that project (`assignee = NULL`) | Pending | Phase 6 |
+| PROJ-03 | `POST /api/projects` — create project and automatically add owner as `ProjectMember` in a single atomic DB transaction | Completed | Phase 6 |
+| PROJ-04 | `GET /api/projects` — list only projects where the authenticated user is a `ProjectMember` (never expose other projects) | Completed | Phase 6 |
+| PROJ-05 | `GET /api/projects/{id}` — retrieve project details with members and task summary (`404` for non-members to hide existence) | Completed | Phase 6 |
+| PROJ-06 | `PUT /api/projects/{id}` — owner-only update (`403` for non-owner members, `404` for non-members) | Completed | Phase 6 |
+| PROJ-07 | `DELETE /api/projects/{id}` — owner-only delete with `CASCADE` to memberships and tasks | Completed | Phase 6 |
+| PROJ-08 | `POST /api/projects/{id}/members` — owner-only add member by `user_id` or `email`; user must exist (`404`); duplicate member → `409` | Completed | Phase 6 |
+| PROJ-09 | `GET /api/projects/{id}/members` — member-accessible list of project members | Completed | Phase 6 |
+| PROJ-10 | `DELETE /api/projects/{id}/members/{user_id}` — owner-only remove member; project owner can never be removed; unassign removed member's tasks in that project (`assignee = NULL`) | Completed | Phase 6 |
 
 ### C. Task Management
 | ID | Requirement | Status | Target Phase |
