@@ -105,7 +105,7 @@
 | ENG-03 | Standard API response envelope (`success`, `message`, `data`/`errors`) + centralized DRF `EXCEPTION_HANDLER` (400/401/403/404/409/422/500) | Completed | Phase 8 |
 | ENG-04 | Structured console Django `LOGGING`; never leak stack traces, DB errors, or secrets to clients | Completed | Phase 8 |
 | ENG-05 | `drf-spectacular` Swagger (`/api/docs/`) and ReDoc (`/api/redoc/`) covering all endpoints, auth, and schemas | Completed | Phase 8 |
-| ENG-06 | Environment config split via env vars (`backend/.env.example`, `frontend/.env.example`, never commit `.env`) | Pending | Phase 11 |
+| ENG-06 | Environment config split via env vars (`backend/.env.example`, `frontend/.env.example`, never commit `.env`) | Completed | Phase 11 |
 | ENG-07 | `backend/Dockerfile`, `backend/entrypoint.sh`, `frontend/Dockerfile` (multi-stage + nginx), `docker-compose.yml` (`db` MySQL 8 with healthcheck & named volume, `backend`, `frontend`) | Pending | Phase 12 |
 | ENG-08 | `pytest` + `pytest-django` test suites: Auth, Projects, Members, Tasks, Search/Pagination, PBAC matrix, Dashboard scoping, User A/B E2E workflow | Pending | Phase 13 |
 | ENG-09 | Manual frontend test checklist & incremental clean git commits | Pending | Phases 13–14 |
