@@ -17,7 +17,7 @@
 8. **membership APIs** — Owner-only add/remove members, owner non-removable, unassign tasks on removal — *Completed (Phase 6)*
 9. **task APIs** — Task CRUD, assignee validation, completion policy, global search, filters & pagination — *Completed (Phase 7)*
 10. **API testing** — Consistent response envelope, centralized `EXCEPTION_HANDLER`, structured logging, `drf-spectacular` (`/api/docs/`, `/api/redoc/`) — *Completed (Phase 8)*
-11. **React frontend** — Vite + React + Tailwind + React Router + Axios interceptors, `unslop` UI integration, interactive 3D modeling where informative (Phase 9)
+11. **React frontend** — Vite + React + Tailwind + React Router + Axios interceptors, `unslop` UI integration, interactive 3D modeling where informative — *Completed (Phase 9)*
 12. **dashboard integration** — User-scoped `GET /api/dashboard/stats` & dashboard UI integration (Phase 10)
 13. **Environment & Docker** — `.env` / `.env.example`, multi-stage Dockerfiles, `entrypoint.sh`, 3-service `docker-compose.yml` (Phases 11–12)
 14. **automated tests** — `pytest` + `pytest-django` API, PBAC matrix, and User A/User B E2E workflow tests + manual frontend checklist (Phase 13)
@@ -86,16 +86,16 @@
 ### E. Frontend (React + Vite + Tailwind + `unslop` + 3D Modeling)
 | ID | Requirement | Status | Target Phase |
 |----|-------------|--------|--------------|
-| FE-01 | Integrate `https://github.com/heydamir/unslop.git` design system audit & 9-pass refinement rules (4px grid, single neutral ramp + disciplined accent, Lucide line icons, crisp copy, tabular numbers, clean layout/details/motion) | Pending | Phase 2 & 9 |
-| FE-02 | Integrate informative 3D modeling (e.g., Three.js / React Three Fiber interactive 3D project & task status/priority spatial visualizer on Dashboard / Project Detail) with clean fallback & disciplined `unslop` styling | Pending | Phase 9 |
-| FE-03 | App layout: top navbar + sidebar (`Dashboard`, `Projects`, `My Tasks`, `Logout`) + responsive design | Pending | Phase 9 |
-| FE-04 | Auth pages: `Register` (`name`, `email`, `password`, `confirm`) & `Login`, `AuthContext`, `ProtectedRoute`, Axios interceptor for JWT attachment & automatic token refresh on `401` | Pending | Phase 9 |
-| FE-05 | `Dashboard` page: 5 stat cards, recent projects, recent tasks, loading/empty/error states | Pending | Phase 9 & 10 |
-| FE-06 | `Projects` list page: name, description, owner, member count, task count, created date, create-project modal | Pending | Phase 9 |
-| FE-07 | `Project Detail` page: members list, tasks list, create-task form, owner-only controls (`Edit`, `Delete`, `Add/Remove Member`) visible only to owner | Pending | Phase 9 |
-| FE-08 | `My Tasks` / global tasks page: table/cards, combined status/priority/project filters, search box, pagination | Pending | Phase 9 |
-| FE-09 | `Task Detail` page: creator, assignee, priority, status, due date, timestamps, edit form, status dropdown (`Todo`, `In Progress`, `Completed`) updating UI only after `200` response and surfacing backend validation messages | Pending | Phase 9 |
-| FE-10 | Full client-side form validation, loading skeletons/spinners, empty states, and user-friendly error banners (auth, network, server, validation) | Pending | Phase 9 |
+| FE-01 | Integrate `https://github.com/heydamir/unslop.git` design system audit & 9-pass refinement rules (4px grid, single neutral ramp + disciplined accent, Lucide line icons, crisp copy, tabular numbers, clean layout/details/motion) | Completed | Phase 2 & 9 |
+| FE-02 | Integrate informative 3D modeling (e.g., Three.js / React Three Fiber interactive 3D project & task status/priority spatial visualizer on Dashboard / Project Detail) with clean fallback & disciplined `unslop` styling | Completed | Phase 9 |
+| FE-03 | App layout: top navbar + sidebar (`Dashboard`, `Projects`, `My Tasks`, `Logout`) + responsive design | Completed | Phase 9 |
+| FE-04 | Auth pages: `Register` (`name`, `email`, `password`, `confirm`) & `Login`, `AuthContext`, `ProtectedRoute`, Axios interceptor for JWT attachment & automatic token refresh on `401` | Completed | Phase 9 |
+| FE-05 | `Dashboard` page: 5 stat cards, recent projects, recent tasks, loading/empty/error states | In Progress | Phase 9 & 10 |
+| FE-06 | `Projects` list page: name, description, owner, member count, task count, created date, create-project modal | Completed | Phase 9 |
+| FE-07 | `Project Detail` page: members list, tasks list, create-task form, owner-only controls (`Edit`, `Delete`, `Add/Remove Member`) visible only to owner | Completed | Phase 9 |
+| FE-08 | `My Tasks` / global tasks page: table/cards, combined status/priority/project filters, search box, pagination | Completed | Phase 9 |
+| FE-09 | `Task Detail` page: creator, assignee, priority, status, due date, timestamps, edit form, status dropdown (`Todo`, `In Progress`, `Completed`) updating UI only after `200` response and surfacing backend validation messages | Completed | Phase 9 |
+| FE-10 | Full client-side form validation, loading skeletons/spinners, empty states, and user-friendly error banners (auth, network, server, validation) | Completed | Phase 9 |
 
 ### F. Engineering, DevOps, Testing & Documentation
 | ID | Requirement | Status | Target Phase |
