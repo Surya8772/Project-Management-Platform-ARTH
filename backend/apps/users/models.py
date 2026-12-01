@@ -1,0 +1,55 @@
+"""User model for email-based authentication (zero RBAC/roles)."""
+
+from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+from django.db import models
+
+
+class UserManager(BaseUserManager):
+    """Custom manager for email-authenticated User records."""
+
+    def create_user(self, email: str, name: str, password: str | None = None, **extra_fields):
+        """Create and persist a user with a normalized email and hashed password."""
+        if not email:
+            raise ValueError("Email address is required.")
+        if not name or not name.strip():
+            raise ValueError("Name is required.")
+
+        normalized_email = self.normalize_email(email).strip().lower()
+        user = self.model(
+            email=normalized_email,
+            name=name.strip(),
+            **extra_fields,
+        )
+        user.set_password(password)
+        user.save(using=self._db)
+        return user
+
+    def create_superuser(self, email: str, name: str, password: str | None = None, **extra_fields):
+        """Create and persist an administrative staff user."""
+        extra_fields.setdefault("is_staff", True)
+        extra_fields.setdefault("is_active", True)
+        return self.create_user(email=email, name=name, password=password, **extra_fields)
+
+
+class User(AbstractBaseUser):
+    """Platform user authenticated via unique email address."""
+
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=150)
+    email = models.EmailField(max_length=255, unique=True, db_index=True)
+    is_active = models.BooleanField(default=True)
+    is_staff = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    objects = UserManager()
+
+    USERNAME_FIELD = "email"
+    REQUIRED_FIELDS = ["name"]
+
+    class Meta:
+        db_table = "users"
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.name} <{self.email}>"

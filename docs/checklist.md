@@ -9,8 +9,8 @@
 
 1. **Planning (`docs/checklist.md`)** — *Completed (Phase 1)*
 2. **init** — Project folder structure, backend & frontend scaffolding, `.gitignore`, `git init` — *Completed (Phase 2)*
-3. **DB setup** — MySQL 8 (`utf8mb4`) configuration via environment variables (Phase 3)
-4. **models** — 4 core tables (`User`, `Project`, `ProjectMember`, `Task`) with constraints, indexes, and migrations (Phase 3)
+3. **DB setup** — MySQL 8 (`utf8mb4`) configuration via environment variables — *Completed (Phase 3)*
+4. **models** — 4 core tables (`User`, `Project`, `ProjectMember`, `Task`) with constraints, indexes, and migrations — *Completed (Phase 3)*
 5. **auth** — Custom `AbstractBaseUser` email login, Argon2 hashing, SimpleJWT + token blacklist, `/api/auth/*` (Phase 4)
 6. **PBAC** — Centralized `authorization/` module (`authorize(user, action, resource)`) with 7+ policies & policy tests; **no RBAC** (Phase 5)
 7. **project APIs** — Project CRUD, owner auto-membership in transaction, membership-scoped listing & details (Phase 6)
@@ -31,7 +31,7 @@
 ### A. Authentication
 | ID | Requirement | Status | Target Phase |
 |----|-------------|--------|--------------|
-| AUTH-01 | Custom `User` model (`AbstractBaseUser`) with email login, `name`, `email` (unique, indexed), `password`, `created_at`, `updated_at` | Pending | Phase 3 |
+| AUTH-01 | Custom `User` model (`AbstractBaseUser`) with email login, `name`, `email` (unique, indexed), `password`, `created_at`, `updated_at` | Completed | Phase 3 |
 | AUTH-02 | Argon2 (`django[argon2]`) configured as primary password hasher | Pending | Phase 4 |
 | AUTH-03 | `POST /api/auth/register` — validate required fields, email format, password strength; duplicate email → `409 Conflict`; never expose password hash | Pending | Phase 4 |
 | AUTH-04 | `POST /api/auth/login` — verify credentials, return short-lived `access` (15–30 min), `refresh`, and user info; JWT claims (`user_id`, `exp`, `iat`, `sub`, no sensitive data) | Pending | Phase 4 |
@@ -43,8 +43,8 @@
 ### B. Project Management
 | ID | Requirement | Status | Target Phase |
 |----|-------------|--------|--------------|
-| PROJ-01 | `Project` model: `id`, `name`, `description`, `owner` (FK `User`, indexed), `created_at`, `updated_at` | Pending | Phase 3 |
-| PROJ-02 | `ProjectMember` model: `id`, `project` (FK, indexed), `user` (FK, indexed), `joined_at`, `UNIQUE(project, user)` | Pending | Phase 3 |
+| PROJ-01 | `Project` model: `id`, `name`, `description`, `owner` (FK `User`, indexed), `created_at`, `updated_at` | Completed | Phase 3 |
+| PROJ-02 | `ProjectMember` model: `id`, `project` (FK, indexed), `user` (FK, indexed), `joined_at`, `UNIQUE(project, user)` | Completed | Phase 3 |
 | PROJ-03 | `POST /api/projects` — create project and automatically add owner as `ProjectMember` in a single atomic DB transaction | Pending | Phase 6 |
 | PROJ-04 | `GET /api/projects` — list only projects where the authenticated user is a `ProjectMember` (never expose other projects) | Pending | Phase 6 |
 | PROJ-05 | `GET /api/projects/{id}` — retrieve project details with members and task summary (`404` for non-members to hide existence) | Pending | Phase 6 |
@@ -57,8 +57,8 @@
 ### C. Task Management
 | ID | Requirement | Status | Target Phase |
 |----|-------------|--------|--------------|
-| TASK-01 | `Task` model: `id`, `project` (FK, indexed), `title`, `description`, `created_by` (FK), `assignee` (FK, nullable, indexed), `priority` (`Low`/`Medium`/`High`, indexed), `status` (`Todo`/`In Progress`/`Completed`, indexed), `due_date`, `created_at`, `updated_at` | Pending | Phase 3 |
-| TASK-02 | Enforce `Status` (`Todo`, `In Progress`, `Completed`) and `Priority` (`Low`, `Medium`, `High`) via Django `TextChoices` + DB-level `CheckConstraint`s | Pending | Phase 3 |
+| TASK-01 | `Task` model: `id`, `project` (FK, indexed), `title`, `description`, `created_by` (FK), `assignee` (FK, nullable, indexed), `priority` (`Low`/`Medium`/`High`, indexed), `status` (`Todo`/`In Progress`/`Completed`, indexed), `due_date`, `created_at`, `updated_at` | Completed | Phase 3 |
+| TASK-02 | Enforce `Status` (`Todo`, `In Progress`, `Completed`) and `Priority` (`Low`, `Medium`, `High`) via Django `TextChoices` + DB-level `CheckConstraint`s | Completed | Phase 3 |
 | TASK-03 | `POST /api/projects/{id}/tasks` — project member only; default status `Todo`; `created_by = request.user`; validate priority & ensure assignee (if provided) is a member of the project | Pending | Phase 7 |
 | TASK-04 | `GET /api/projects/{id}/tasks` — list tasks in project (member-only) | Pending | Phase 7 |
 | TASK-05 | `GET /api/tasks/{id}` — retrieve task (`404` for non-members of the parent project) | Pending | Phase 7 |
