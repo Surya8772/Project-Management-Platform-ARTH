@@ -20,7 +20,7 @@
 11. **React frontend** — Vite + React + Tailwind + React Router + Axios interceptors, `unslop` UI integration, interactive 3D modeling where informative — *Completed (Phase 9)*
 12. **dashboard integration** — User-scoped `GET /api/dashboard/stats` & dashboard UI integration — *Completed (Phase 10)*
 13. **Environment & Docker** — `.env` / `.env.example`, multi-stage Dockerfiles, `entrypoint.sh`, 3-service `docker-compose.yml` — *Completed (Phases 11–12)*
-14. **automated tests** — `pytest` + `pytest-django` API, PBAC matrix, and User A/User B E2E workflow tests + manual frontend checklist (Phase 13)
+14. **automated tests** — `pytest` + `pytest-django` API, PBAC matrix, and User A/User B E2E workflow tests + manual frontend checklist — *Completed (Phase 13)*
 15. **docs** — Incremental git hygiene, comprehensive `README.md`, `docs/architecture.md`, Postman collection export (Phases 14–15)
 16. **final submission** — Fresh-clone Docker verification, functional/security/engineering checklists, submission summary (Phase 16)
 
@@ -107,8 +107,8 @@
 | ENG-05 | `drf-spectacular` Swagger (`/api/docs/`) and ReDoc (`/api/redoc/`) covering all endpoints, auth, and schemas | Completed | Phase 8 |
 | ENG-06 | Environment config split via env vars (`backend/.env.example`, `frontend/.env.example`, never commit `.env`) | Completed | Phase 11 |
 | ENG-07 | `backend/Dockerfile`, `backend/entrypoint.sh`, `frontend/Dockerfile` (multi-stage + nginx), `docker-compose.yml` (`db` MySQL 8 with healthcheck & named volume, `backend`, `frontend`) | Completed | Phase 12 |
-| ENG-08 | `pytest` + `pytest-django` test suites: Auth, Projects, Members, Tasks, Search/Pagination, PBAC matrix, Dashboard scoping, User A/B E2E workflow | Pending | Phase 13 |
-| ENG-09 | Manual frontend test checklist & incremental clean git commits | Pending | Phases 13–14 |
+| ENG-08 | `pytest` + `pytest-django` test suites: Auth, Projects, Members, Tasks, Search/Pagination, PBAC matrix, Dashboard scoping, User A/B E2E workflow | Completed | Phase 13 |
+| ENG-09 | Manual frontend test checklist & incremental clean git commits | Completed | Phases 13–14 |
 | ENG-10 | `README.md` (with PBAC section, setup, Docker, env vars, testing, Assumptions & Trade-offs), `docs/architecture.md`, `docs/postman_collection.json` | Pending | Phases 15–16 |
 | ENG-11 | Fresh-clone end-to-end Docker verification & final submission checklist | Pending | Phase 16 |
 
