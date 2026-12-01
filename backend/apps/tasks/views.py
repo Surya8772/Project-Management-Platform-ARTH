@@ -1,13 +1,14 @@
 """Thin HTTP API views for Task management and global task search."""
 
 from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import OpenApiParameter, extend_schema
-from rest_framework import status
+from drf_spectacular.utils import OpenApiParameter, extend_schema, inline_serializer
+from rest_framework import serializers, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.core.responses import success_response
+from apps.core.schema import ErrorEnvelopeSerializer, envelope_serializer
 from apps.tasks.models import TaskPriority, TaskStatus
 from apps.tasks.serializers import (
     TaskCreateSerializer,
@@ -29,7 +30,15 @@ class ProjectTaskListCreateView(APIView):
 
     permission_classes = [IsAuthenticated]
 
-    @extend_schema(responses={200: TaskSerializer(many=True)})
+    @extend_schema(
+        tags=["Tasks"],
+        summary="List tasks in a project (member only)",
+        responses={
+            200: envelope_serializer("ProjectTaskListResponse", TaskSerializer(many=True)),
+            401: ErrorEnvelopeSerializer,
+            404: ErrorEnvelopeSerializer,
+        },
+    )
     def get(self, request, project_id: int):
         tasks = list_project_tasks(user=request.user, project_id=project_id)
         return success_response(
@@ -37,7 +46,17 @@ class ProjectTaskListCreateView(APIView):
             message="Project tasks retrieved successfully.",
         )
 
-    @extend_schema(request=TaskCreateSerializer, responses={201: TaskSerializer})
+    @extend_schema(
+        tags=["Tasks"],
+        summary="Create a task in a project (member only)",
+        request=TaskCreateSerializer,
+        responses={
+            201: envelope_serializer("TaskCreateResponse", TaskSerializer()),
+            400: ErrorEnvelopeSerializer,
+            401: ErrorEnvelopeSerializer,
+            404: ErrorEnvelopeSerializer,
+        },
+    )
     def post(self, request, project_id: int):
         serializer = TaskCreateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -58,7 +77,15 @@ class TaskDetailView(APIView):
 
     permission_classes = [IsAuthenticated]
 
-    @extend_schema(responses={200: TaskSerializer})
+    @extend_schema(
+        tags=["Tasks"],
+        summary="Retrieve task details (project member only)",
+        responses={
+            200: envelope_serializer("TaskDetailResponse", TaskSerializer()),
+            401: ErrorEnvelopeSerializer,
+            404: ErrorEnvelopeSerializer,
+        },
+    )
     def get(self, request, task_id: int):
         task = retrieve_task(user=request.user, task_id=task_id)
         return success_response(
@@ -66,7 +93,19 @@ class TaskDetailView(APIView):
             message="Task retrieved successfully.",
         )
 
-    @extend_schema(request=TaskUpdateSerializer, responses={200: TaskSerializer})
+    @extend_schema(
+        tags=["Tasks"],
+        summary="Replace task fields (creator or assignee only)",
+        request=TaskUpdateSerializer,
+        responses={
+            200: envelope_serializer("TaskPutResponse", TaskSerializer()),
+            400: ErrorEnvelopeSerializer,
+            401: ErrorEnvelopeSerializer,
+            403: ErrorEnvelopeSerializer,
+            404: ErrorEnvelopeSerializer,
+            422: ErrorEnvelopeSerializer,
+        },
+    )
     def put(self, request, task_id: int):
         serializer = TaskUpdateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -81,7 +120,19 @@ class TaskDetailView(APIView):
             message="Task updated successfully.",
         )
 
-    @extend_schema(request=TaskUpdateSerializer, responses={200: TaskSerializer})
+    @extend_schema(
+        tags=["Tasks"],
+        summary="Partially update task fields (creator or assignee only)",
+        request=TaskUpdateSerializer,
+        responses={
+            200: envelope_serializer("TaskPatchResponse", TaskSerializer()),
+            400: ErrorEnvelopeSerializer,
+            401: ErrorEnvelopeSerializer,
+            403: ErrorEnvelopeSerializer,
+            404: ErrorEnvelopeSerializer,
+            422: ErrorEnvelopeSerializer,
+        },
+    )
     def patch(self, request, task_id: int):
         serializer = TaskUpdateSerializer(data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
@@ -96,7 +147,16 @@ class TaskDetailView(APIView):
             message="Task updated successfully.",
         )
 
-    @extend_schema(responses={204: None})
+    @extend_schema(
+        tags=["Tasks"],
+        summary="Delete task (Todo status and project owner only)",
+        responses={
+            204: None,
+            401: ErrorEnvelopeSerializer,
+            403: ErrorEnvelopeSerializer,
+            404: ErrorEnvelopeSerializer,
+        },
+    )
     def delete(self, request, task_id: int):
         delete_task(user=request.user, task_id=task_id)
         return Response(status=status.HTTP_204_NO_CONTENT)
@@ -108,6 +168,9 @@ class GlobalTaskSearchView(APIView):
     permission_classes = [IsAuthenticated]
 
     @extend_schema(
+        operation_id="tasks_list",
+        tags=["Tasks"],
+        summary="Search and filter tasks across visible projects",
         parameters=[
             OpenApiParameter("search", OpenApiTypes.STR, description="Search title or description"),
             OpenApiParameter("status", OpenApiTypes.STR, enum=TaskStatus.values),
@@ -116,7 +179,23 @@ class GlobalTaskSearchView(APIView):
             OpenApiParameter("page", OpenApiTypes.INT),
             OpenApiParameter("limit", OpenApiTypes.INT),
         ],
-        responses={200: TaskSerializer(many=True)},
+        responses={
+            200: envelope_serializer(
+                "GlobalTaskSearchResponse",
+                inline_serializer(
+                    name="PaginatedTasksData",
+                    fields={
+                        "tasks": TaskSerializer(many=True),
+                        "current_page": serializers.IntegerField(),
+                        "page_size": serializers.IntegerField(),
+                        "total_records": serializers.IntegerField(),
+                        "total_pages": serializers.IntegerField(),
+                    },
+                ),
+            ),
+            400: ErrorEnvelopeSerializer,
+            401: ErrorEnvelopeSerializer,
+        },
     )
     def get(self, request):
         result = search_user_tasks(user=request.user, query_params=request.query_params)

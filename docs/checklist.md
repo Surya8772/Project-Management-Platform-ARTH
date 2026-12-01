@@ -16,7 +16,7 @@
 7. **project APIs** — Project CRUD, owner auto-membership in transaction, membership-scoped listing & details — *Completed (Phase 6)*
 8. **membership APIs** — Owner-only add/remove members, owner non-removable, unassign tasks on removal — *Completed (Phase 6)*
 9. **task APIs** — Task CRUD, assignee validation, completion policy, global search, filters & pagination — *Completed (Phase 7)*
-10. **API testing** — Consistent response envelope, centralized `EXCEPTION_HANDLER`, structured logging, `drf-spectacular` (`/api/docs/`, `/api/redoc/`) (Phase 8)
+10. **API testing** — Consistent response envelope, centralized `EXCEPTION_HANDLER`, structured logging, `drf-spectacular` (`/api/docs/`, `/api/redoc/`) — *Completed (Phase 8)*
 11. **React frontend** — Vite + React + Tailwind + React Router + Axios interceptors, `unslop` UI integration, interactive 3D modeling where informative (Phase 9)
 12. **dashboard integration** — User-scoped `GET /api/dashboard/stats` & dashboard UI integration (Phase 10)
 13. **Environment & Docker** — `.env` / `.env.example`, multi-stage Dockerfiles, `entrypoint.sh`, 3-service `docker-compose.yml` (Phases 11–12)
@@ -102,9 +102,9 @@
 |----|-------------|--------|--------------|
 | ENG-01 | Requirement analysis & checklist documented (`docs/checklist.md`) | Completed | Phase 1 |
 | ENG-02 | Modular directory structure (`backend/config`, `backend/apps/*`, `frontend/src/*`, `docs/`) + `.gitignore` + `git init` | Completed | Phase 2 |
-| ENG-03 | Standard API response envelope (`success`, `message`, `data`/`errors`) + centralized DRF `EXCEPTION_HANDLER` (400/401/403/404/409/422/500) | Pending | Phase 8 |
-| ENG-04 | Structured console Django `LOGGING`; never leak stack traces, DB errors, or secrets to clients | Pending | Phase 8 |
-| ENG-05 | `drf-spectacular` Swagger (`/api/docs/`) and ReDoc (`/api/redoc/`) covering all endpoints, auth, and schemas | Pending | Phase 8 |
+| ENG-03 | Standard API response envelope (`success`, `message`, `data`/`errors`) + centralized DRF `EXCEPTION_HANDLER` (400/401/403/404/409/422/500) | Completed | Phase 8 |
+| ENG-04 | Structured console Django `LOGGING`; never leak stack traces, DB errors, or secrets to clients | Completed | Phase 8 |
+| ENG-05 | `drf-spectacular` Swagger (`/api/docs/`) and ReDoc (`/api/redoc/`) covering all endpoints, auth, and schemas | Completed | Phase 8 |
 | ENG-06 | Environment config split via env vars (`backend/.env.example`, `frontend/.env.example`, never commit `.env`) | Pending | Phase 11 |
 | ENG-07 | `backend/Dockerfile`, `backend/entrypoint.sh`, `frontend/Dockerfile` (multi-stage + nginx), `docker-compose.yml` (`db` MySQL 8 with healthcheck & named volume, `backend`, `frontend`) | Pending | Phase 12 |
 | ENG-08 | `pytest` + `pytest-django` test suites: Auth, Projects, Members, Tasks, Search/Pagination, PBAC matrix, Dashboard scoping, User A/B E2E workflow | Pending | Phase 13 |

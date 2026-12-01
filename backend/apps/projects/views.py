@@ -7,6 +7,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.core.responses import success_response
+from apps.core.schema import ErrorEnvelopeSerializer, envelope_serializer
 from apps.projects.serializers import (
     AddMemberSerializer,
     ProjectDetailSerializer,
@@ -31,7 +32,15 @@ class ProjectListCreateView(APIView):
 
     permission_classes = [IsAuthenticated]
 
-    @extend_schema(responses={200: ProjectListSerializer(many=True)})
+    @extend_schema(
+        operation_id="projects_list",
+        tags=["Projects"],
+        summary="List projects where the user is a member",
+        responses={
+            200: envelope_serializer("ProjectListResponse", ProjectListSerializer(many=True)),
+            401: ErrorEnvelopeSerializer,
+        },
+    )
     def get(self, request):
         projects = list_user_projects(request.user)
         return success_response(
@@ -39,7 +48,16 @@ class ProjectListCreateView(APIView):
             message="Projects retrieved successfully.",
         )
 
-    @extend_schema(request=ProjectWriteSerializer, responses={201: ProjectDetailSerializer})
+    @extend_schema(
+        tags=["Projects"],
+        summary="Create a new project (auto-adds owner as member)",
+        request=ProjectWriteSerializer,
+        responses={
+            201: envelope_serializer("ProjectCreateResponse", ProjectDetailSerializer()),
+            400: ErrorEnvelopeSerializer,
+            401: ErrorEnvelopeSerializer,
+        },
+    )
     def post(self, request):
         serializer = ProjectWriteSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -56,7 +74,15 @@ class ProjectDetailView(APIView):
 
     permission_classes = [IsAuthenticated]
 
-    @extend_schema(responses={200: ProjectDetailSerializer})
+    @extend_schema(
+        tags=["Projects"],
+        summary="Retrieve project details, members, and task summary",
+        responses={
+            200: envelope_serializer("ProjectDetailResponse", ProjectDetailSerializer()),
+            401: ErrorEnvelopeSerializer,
+            404: ErrorEnvelopeSerializer,
+        },
+    )
     def get(self, request, project_id: int):
         project, task_summary = retrieve_project(user=request.user, project_id=project_id)
         return success_response(
@@ -64,7 +90,18 @@ class ProjectDetailView(APIView):
             message="Project retrieved successfully.",
         )
 
-    @extend_schema(request=ProjectWriteSerializer, responses={200: ProjectDetailSerializer})
+    @extend_schema(
+        tags=["Projects"],
+        summary="Update project (owner only)",
+        request=ProjectWriteSerializer,
+        responses={
+            200: envelope_serializer("ProjectUpdateResponse", ProjectDetailSerializer()),
+            400: ErrorEnvelopeSerializer,
+            401: ErrorEnvelopeSerializer,
+            403: ErrorEnvelopeSerializer,
+            404: ErrorEnvelopeSerializer,
+        },
+    )
     def put(self, request, project_id: int):
         serializer = ProjectWriteSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -78,7 +115,16 @@ class ProjectDetailView(APIView):
             message="Project updated successfully.",
         )
 
-    @extend_schema(responses={204: None})
+    @extend_schema(
+        tags=["Projects"],
+        summary="Delete project and cascade memberships/tasks (owner only)",
+        responses={
+            204: None,
+            401: ErrorEnvelopeSerializer,
+            403: ErrorEnvelopeSerializer,
+            404: ErrorEnvelopeSerializer,
+        },
+    )
     def delete(self, request, project_id: int):
         delete_project(user=request.user, project_id=project_id)
         return Response(status=status.HTTP_204_NO_CONTENT)
@@ -89,7 +135,15 @@ class ProjectMemberListCreateView(APIView):
 
     permission_classes = [IsAuthenticated]
 
-    @extend_schema(responses={200: ProjectMemberSerializer(many=True)})
+    @extend_schema(
+        tags=["Projects"],
+        summary="List project members",
+        responses={
+            200: envelope_serializer("ProjectMemberListResponse", ProjectMemberSerializer(many=True)),
+            401: ErrorEnvelopeSerializer,
+            404: ErrorEnvelopeSerializer,
+        },
+    )
     def get(self, request, project_id: int):
         members = list_project_members(user=request.user, project_id=project_id)
         return success_response(
@@ -97,7 +151,19 @@ class ProjectMemberListCreateView(APIView):
             message="Project members retrieved successfully.",
         )
 
-    @extend_schema(request=AddMemberSerializer, responses={201: ProjectMemberSerializer})
+    @extend_schema(
+        tags=["Projects"],
+        summary="Add a member by user_id or email (owner only)",
+        request=AddMemberSerializer,
+        responses={
+            201: envelope_serializer("ProjectMemberCreateResponse", ProjectMemberSerializer()),
+            400: ErrorEnvelopeSerializer,
+            401: ErrorEnvelopeSerializer,
+            403: ErrorEnvelopeSerializer,
+            404: ErrorEnvelopeSerializer,
+            409: ErrorEnvelopeSerializer,
+        },
+    )
     def post(self, request, project_id: int):
         serializer = AddMemberSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -119,7 +185,17 @@ class ProjectMemberDeleteView(APIView):
 
     permission_classes = [IsAuthenticated]
 
-    @extend_schema(responses={204: None})
+    @extend_schema(
+        tags=["Projects"],
+        summary="Remove a project member and unassign their tasks (owner only)",
+        responses={
+            204: None,
+            400: ErrorEnvelopeSerializer,
+            401: ErrorEnvelopeSerializer,
+            403: ErrorEnvelopeSerializer,
+            404: ErrorEnvelopeSerializer,
+        },
+    )
     def delete(self, request, project_id: int, user_id: int):
         remove_project_member(user=request.user, project_id=project_id, target_user_id=user_id)
         return Response(status=status.HTTP_204_NO_CONTENT)

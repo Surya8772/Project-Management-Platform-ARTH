@@ -151,7 +151,49 @@ SIMPLE_JWT = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "ARTH Project Management Platform API",
-    "DESCRIPTION": "Lightweight Jira/Trello-style Project Management API with PBAC authorization.",
+    "DESCRIPTION": "Lightweight Jira/Trello-style Project Management API with centralized PBAC authorization.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
+    "COMPONENT_SPLIT_REQUEST": True,
+    "SECURITY": [{"bearerAuth": []}],
+    "TAGS": [
+        {"name": "Auth", "description": "Registration, JWT login/refresh/logout, and current user profile"},
+        {"name": "Projects", "description": "Project CRUD and membership management"},
+        {"name": "Tasks", "description": "Project tasks, completion policy, and scoped global search"},
+        {"name": "Dashboard", "description": "User-scoped project and task statistics"},
+    ],
+}
+
+LOG_LEVEL = config("LOG_LEVEL", default="INFO")
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "structured": {
+            "()": "apps.core.logging.StructuredConsoleFormatter",
+        },
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "structured",
+        },
+    },
+    "root": {
+        "handlers": ["console"],
+        "level": LOG_LEVEL,
+    },
+    "loggers": {
+        "django": {
+            "handlers": ["console"],
+            "level": LOG_LEVEL,
+            "propagate": False,
+        },
+        "arth.exceptions": {
+            "handlers": ["console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+    },
 }
