@@ -11,7 +11,7 @@
 2. **init** — Project folder structure, backend & frontend scaffolding, `.gitignore`, `git init` — *Completed (Phase 2)*
 3. **DB setup** — MySQL 8 (`utf8mb4`) configuration via environment variables — *Completed (Phase 3)*
 4. **models** — 4 core tables (`User`, `Project`, `ProjectMember`, `Task`) with constraints, indexes, and migrations — *Completed (Phase 3)*
-5. **auth** — Custom `AbstractBaseUser` email login, Argon2 hashing, SimpleJWT + token blacklist, `/api/auth/*` (Phase 4)
+5. **auth** — Custom `AbstractBaseUser` email login, Argon2 hashing, SimpleJWT + token blacklist, `/api/auth/*` — *Completed (Phase 4)*
 6. **PBAC** — Centralized `authorization/` module (`authorize(user, action, resource)`) with 7+ policies & policy tests; **no RBAC** (Phase 5)
 7. **project APIs** — Project CRUD, owner auto-membership in transaction, membership-scoped listing & details (Phase 6)
 8. **membership APIs** — Owner-only add/remove members, owner non-removable, unassign tasks on removal (Phase 6)
@@ -32,13 +32,13 @@
 | ID | Requirement | Status | Target Phase |
 |----|-------------|--------|--------------|
 | AUTH-01 | Custom `User` model (`AbstractBaseUser`) with email login, `name`, `email` (unique, indexed), `password`, `created_at`, `updated_at` | Completed | Phase 3 |
-| AUTH-02 | Argon2 (`django[argon2]`) configured as primary password hasher | Pending | Phase 4 |
-| AUTH-03 | `POST /api/auth/register` — validate required fields, email format, password strength; duplicate email → `409 Conflict`; never expose password hash | Pending | Phase 4 |
-| AUTH-04 | `POST /api/auth/login` — verify credentials, return short-lived `access` (15–30 min), `refresh`, and user info; JWT claims (`user_id`, `exp`, `iat`, `sub`, no sensitive data) | Pending | Phase 4 |
-| AUTH-05 | `POST /api/auth/logout` — blacklist refresh token server-side via SimpleJWT `token_blacklist` | Pending | Phase 4 |
-| AUTH-06 | `POST /api/auth/token/refresh` — refresh short-lived access token | Pending | Phase 4 |
-| AUTH-07 | `GET /api/auth/me` — return authenticated user profile | Pending | Phase 4 |
-| AUTH-08 | Reusable DRF JWT authentication class; all endpoints protected by default (`IsAuthenticated`), returning `401` on missing/invalid/expired token | Pending | Phase 4 |
+| AUTH-02 | Argon2 (`django[argon2]`) configured as primary password hasher | Completed | Phase 4 |
+| AUTH-03 | `POST /api/auth/register` — validate required fields, email format, password strength; duplicate email → `409 Conflict`; never expose password hash | Completed | Phase 4 |
+| AUTH-04 | `POST /api/auth/login` — verify credentials, return short-lived `access` (15–30 min), `refresh`, and user info; JWT claims (`user_id`, `exp`, `iat`, `sub`, no sensitive data) | Completed | Phase 4 |
+| AUTH-05 | `POST /api/auth/logout` — blacklist refresh token server-side via SimpleJWT `token_blacklist` | Completed | Phase 4 |
+| AUTH-06 | `POST /api/auth/token/refresh` — refresh short-lived access token | Completed | Phase 4 |
+| AUTH-07 | `GET /api/auth/me` — return authenticated user profile | Completed | Phase 4 |
+| AUTH-08 | Reusable DRF JWT authentication class; all endpoints protected by default (`IsAuthenticated`), returning `401` on missing/invalid/expired token | Completed | Phase 4 |
 
 ### B. Project Management
 | ID | Requirement | Status | Target Phase |
