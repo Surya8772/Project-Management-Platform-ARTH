@@ -18,7 +18,7 @@
 9. **task APIs** — Task CRUD, assignee validation, completion policy, global search, filters & pagination — *Completed (Phase 7)*
 10. **API testing** — Consistent response envelope, centralized `EXCEPTION_HANDLER`, structured logging, `drf-spectacular` (`/api/docs/`, `/api/redoc/`) — *Completed (Phase 8)*
 11. **React frontend** — Vite + React + Tailwind + React Router + Axios interceptors, `unslop` UI integration, interactive 3D modeling where informative — *Completed (Phase 9)*
-12. **dashboard integration** — User-scoped `GET /api/dashboard/stats` & dashboard UI integration (Phase 10)
+12. **dashboard integration** — User-scoped `GET /api/dashboard/stats` & dashboard UI integration — *Completed (Phase 10)*
 13. **Environment & Docker** — `.env` / `.env.example`, multi-stage Dockerfiles, `entrypoint.sh`, 3-service `docker-compose.yml` (Phases 11–12)
 14. **automated tests** — `pytest` + `pytest-django` API, PBAC matrix, and User A/User B E2E workflow tests + manual frontend checklist (Phase 13)
 15. **docs** — Incremental git hygiene, comprehensive `README.md`, `docs/architecture.md`, Postman collection export (Phases 14–15)
@@ -65,7 +65,7 @@
 | TASK-06 | `PUT/PATCH /api/tasks/{id}` — allowed for task creator OR task assignee (`403` otherwise); validate assignee is project member; enforce completion policy (`assignee` non-null + non-empty `title` & `description`) with clear `400`/`422` when moving to `Completed` | Completed | Phase 7 |
 | TASK-07 | `DELETE /api/tasks/{id}` — allowed ONLY when `task.status == Todo` AND `user == project.owner` | Completed | Phase 7 |
 | TASK-08 | `GET /api/tasks?search=&status=&priority=&project_id=&page=&limit=` — combined filters, search on `title` + `description`, strictly scoped to user's projects, paginated (`tasks`, `current_page`, `page_size`, `total_records`, `total_pages`), validated query params | Completed | Phase 7 |
-| TASK-09 | `GET /api/dashboard/stats` — user-scoped `total_projects`, `active_projects` (projects with ≥ 1 task ≠ `Completed`), `total_tasks`, `completed_tasks`, `pending_tasks` (tasks ≠ `Completed`) via efficient aggregates | Pending | Phase 10 |
+| TASK-09 | `GET /api/dashboard/stats` — user-scoped `total_projects`, `active_projects` (projects with ≥ 1 task ≠ `Completed`), `total_tasks`, `completed_tasks`, `pending_tasks` (tasks ≠ `Completed`) via efficient aggregates | Completed | Phase 10 |
 
 ### D. Authorization (Centralized PBAC — Zero RBAC)
 | ID | Requirement | Status | Target Phase |
@@ -90,7 +90,7 @@
 | FE-02 | Integrate informative 3D modeling (e.g., Three.js / React Three Fiber interactive 3D project & task status/priority spatial visualizer on Dashboard / Project Detail) with clean fallback & disciplined `unslop` styling | Completed | Phase 9 |
 | FE-03 | App layout: top navbar + sidebar (`Dashboard`, `Projects`, `My Tasks`, `Logout`) + responsive design | Completed | Phase 9 |
 | FE-04 | Auth pages: `Register` (`name`, `email`, `password`, `confirm`) & `Login`, `AuthContext`, `ProtectedRoute`, Axios interceptor for JWT attachment & automatic token refresh on `401` | Completed | Phase 9 |
-| FE-05 | `Dashboard` page: 5 stat cards, recent projects, recent tasks, loading/empty/error states | In Progress | Phase 9 & 10 |
+| FE-05 | `Dashboard` page: 5 stat cards, recent projects, recent tasks, loading/empty/error states | Completed | Phase 9 & 10 |
 | FE-06 | `Projects` list page: name, description, owner, member count, task count, created date, create-project modal | Completed | Phase 9 |
 | FE-07 | `Project Detail` page: members list, tasks list, create-task form, owner-only controls (`Edit`, `Delete`, `Add/Remove Member`) visible only to owner | Completed | Phase 9 |
 | FE-08 | `My Tasks` / global tasks page: table/cards, combined status/priority/project filters, search box, pagination | Completed | Phase 9 |
