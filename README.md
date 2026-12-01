@@ -54,10 +54,10 @@ See [docs/architecture.md](docs/architecture.md) for detailed sequence and flow 
 
 ```mermaid
 flowchart LR
-  Client["React SPA + Three.js"] -->|Bearer JWT| API["Django 5 + DRF Views"]
+  Client["React SPA + Three.js"] -->|"Bearer JWT"| API["Django 5 + DRF Views"]
   API --> Services["Service Layer"]
-  Services -->|authorize(user, action, resource)| PBAC["apps/authorization"]
-  Services -->|Django ORM| MySQL["MySQL 8 (utf8mb4)"]
+  Services -->|"authorize(user, action, resource)"| PBAC["apps/authorization"]
+  Services -->|"Django ORM"| MySQL["MySQL 8 (utf8mb4)"]
 ```
 
 ---

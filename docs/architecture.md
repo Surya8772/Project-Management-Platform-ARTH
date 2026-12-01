@@ -12,11 +12,11 @@ flowchart LR
   PBAC["apps/authorization (authorize)"]
   MySQL["MySQL 8.0 utf8mb4 (:3306 / :3307)"]
 
-  User -->|HTTP/JSON + Bearer JWT| Nginx
-  User -->|Direct API or Swagger /api/docs/| DRF
-  Nginx -->|/api/*| DRF
-  DRF -->|Services call| PBAC
-  DRF -->|Django ORM| MySQL
+  User -->|"HTTP/JSON + Bearer JWT"| Nginx
+  User -->|"Direct API or Swagger /api/docs/"| DRF
+  Nginx -->|"/api/*"| DRF
+  DRF -->|"Services call"| PBAC
+  DRF -->|"Django ORM"| MySQL
 ```
 
 ---
@@ -72,13 +72,13 @@ Every resource-mutating or protected read operation enters a service function th
 ```mermaid
 flowchart TD
   Req["DRF View (IsAuthenticated)"] --> Svc["Service Function"]
-  Svc --> Vis{"authorize(user, 'project:view', project, enforce=False)"}
-  Vis -->|False| NotFound["Raise 404 NotFound (hide existence)"]
-  Vis -->|True| Act["authorize(user, PolicyAction, resource)"]
+  Svc --> Vis{"authorize project:view (enforce=False)"}
+  Vis -->|"False"| NotFound["Raise 404 NotFound (hide existence)"]
+  Vis -->|"True"| Act["authorize(user, PolicyAction, resource)"]
   Act --> Reg["Lookup evaluator in _POLICY_REGISTRY"]
-  Reg -->|Allowed| ORM["Execute atomic ORM transaction"]
-  Reg -->|Denied: task:complete| V422["Raise TaskCompletionPolicyError (422)"]
-  Reg -->|Denied: other actions| F403["Raise AuthorizationDeniedError (403)"]
+  Reg -->|"Allowed"| ORM["Execute atomic ORM transaction"]
+  Reg -->|"Denied: task:complete"| V422["Raise TaskCompletionPolicyError (422)"]
+  Reg -->|"Denied: other actions"| F403["Raise AuthorizationDeniedError (403)"]
 ```
 
 ---
