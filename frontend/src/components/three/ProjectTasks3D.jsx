@@ -49,7 +49,7 @@ function TaskBlock({ task, position, color, onSelect }) {
 
       {hovered && (
         <Html position={[0, height + 0.35, 0]} center distanceFactor={8}>
-          <div className="pointer-events-none whitespace-nowrap rounded-lg border border-[#111827]/15 bg-white px-3 py-2 text-xs shadow-sm">
+          <div className="pointer-events-none whitespace-nowrap rounded-lg border border-[#111827]/15 bg-white px-3 py-2 text-xs shadow-[0_8px_24px_rgba(17,24,39,0.06)]">
             <p className="font-medium text-[#111827] max-w-[180px] truncate">{task.title}</p>
             <p className="font-mono text-xs text-[#4b5565]">
               {task.priority} · {task.assignee ? task.assignee.name : "Unassigned"}
@@ -112,15 +112,26 @@ export function ProjectTasks3D({ tasks = [] }) {
           <Canvas shadows camera={{ position: [0, 3.2, 4.8], fov: 42 }}>
             <color attach="background" args={["#f5f7fa"]} />
             <ambientLight intensity={0.78} />
-            <directionalLight position={[4, 7, 4]} intensity={0.8} castShadow />
+            <directionalLight
+              position={[4, 7, 4]}
+              intensity={0.8}
+              castShadow
+              shadow-mapSize={[1024, 1024]}
+            />
             <gridHelper args={[8, 12, "#cbd5e1", "#e5eaf2"]} />
 
-            {/* Three status lane bases */}
+            {/* Three status lane bases with front status ticks */}
             {Object.entries(STATUS_LANES).map(([label, lane]) => (
-              <mesh key={label} position={[lane.x, 0.02, 0]} receiveShadow>
-                <boxGeometry args={[1.45, 0.04, 3.2]} />
-                <meshStandardMaterial color="#e8ecf2" roughness={0.8} />
-              </mesh>
+              <group key={label} position={[lane.x, 0, 0]}>
+                <mesh position={[0, 0.02, 0]} receiveShadow>
+                  <boxGeometry args={[1.45, 0.04, 3.2]} />
+                  <meshStandardMaterial color="#e8ecf2" roughness={0.8} />
+                </mesh>
+                <mesh position={[0, 0.045, 1.56]}>
+                  <boxGeometry args={[1.45, 0.015, 0.08]} />
+                  <meshStandardMaterial color={lane.color} roughness={0.5} />
+                </mesh>
+              </group>
             ))}
 
             {placedTasks.map(({ task, position, color }) => (

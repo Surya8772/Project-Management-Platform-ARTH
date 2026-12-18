@@ -72,7 +72,7 @@ function ProjectColumn({ project, position, onHover, onClick }) {
 
       {hovered && (
         <Html position={[0, cursorY + 0.45, 0]} center distanceFactor={8}>
-          <div className="pointer-events-none whitespace-nowrap rounded-lg border border-[#111827]/15 bg-white px-3 py-2 text-xs shadow-sm">
+          <div className="pointer-events-none whitespace-nowrap rounded-lg border border-[#111827]/15 bg-white px-3 py-2 text-xs shadow-[0_8px_24px_rgba(17,24,39,0.06)]">
             <p className="font-medium text-[#111827]">{project.name}</p>
             <p className="font-mono text-xs text-[#4b5565] tabular-nums">
               {project.todo} todo · {project.inProgress} active · {project.completed} done
@@ -148,7 +148,12 @@ export function WorkspaceTopology3D({ projects = [], tasks = [] }) {
           <Canvas shadows camera={{ position: [3.6, 3.2, 4.4], fov: 42 }}>
             <color attach="background" args={["#f5f7fa"]} />
             <ambientLight intensity={0.75} />
-            <directionalLight position={[5, 8, 5]} intensity={0.85} castShadow />
+            <directionalLight
+              position={[5, 8, 5]}
+              intensity={0.85}
+              castShadow
+              shadow-mapSize={[1024, 1024]}
+            />
             <gridHelper args={[10, 10, "#cbd5e1", "#e5eaf2"]} position={[0, 0, 0]} />
 
             {projectNodes.map((node, idx) => {
