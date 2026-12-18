@@ -20,15 +20,15 @@ function ProjectColumn({ project, position, onHover, onClick }) {
   const segments = [];
 
   if (hasDone) {
-    segments.push({ key: "done", y: cursorY + doneH / 2, h: doneH, color: "#16a34a" });
+    segments.push({ key: "done", y: cursorY + doneH / 2, h: doneH, color: "#334155" });
     cursorY += doneH + 0.03;
   }
   if (hasProgress) {
-    segments.push({ key: "prog", y: cursorY + progressH / 2, h: progressH, color: "#2563eb" });
+    segments.push({ key: "prog", y: cursorY + progressH / 2, h: progressH, color: "#1d4ed8" });
     cursorY += progressH + 0.03;
   }
   if (hasTodo) {
-    segments.push({ key: "todo", y: cursorY + todoH / 2, h: todoH, color: "#737373" });
+    segments.push({ key: "todo", y: cursorY + todoH / 2, h: todoH, color: "#94a3b8" });
   }
 
   return (
@@ -53,13 +53,13 @@ function ProjectColumn({ project, position, onHover, onClick }) {
       {/* Base plinth */}
       <mesh position={[0, 0.04, 0]} receiveShadow castShadow>
         <boxGeometry args={[0.95, 0.08, 0.95]} />
-        <meshStandardMaterial color={hovered ? "#171717" : "#e4e4e7"} roughness={0.6} />
+        <meshStandardMaterial color={hovered ? "#111827" : "#e2e8f0"} roughness={0.6} />
       </mesh>
 
       {segments.length === 0 ? (
         <mesh position={[0, 0.16, 0]} castShadow>
           <boxGeometry args={[0.62, 0.14, 0.62]} />
-          <meshStandardMaterial color="#d4d4d8" roughness={0.5} />
+          <meshStandardMaterial color="#cbd5e1" roughness={0.5} />
         </mesh>
       ) : (
         segments.map((seg) => (
@@ -72,9 +72,9 @@ function ProjectColumn({ project, position, onHover, onClick }) {
 
       {hovered && (
         <Html position={[0, cursorY + 0.45, 0]} center distanceFactor={8}>
-          <div className="pointer-events-none whitespace-nowrap rounded-lg border border-[#171717]/15 bg-white px-3 py-2 text-xs shadow-sm">
-            <p className="font-medium text-[#171717]">{project.name}</p>
-            <p className="font-mono text-[11px] text-[#525252] tabular-nums">
+          <div className="pointer-events-none whitespace-nowrap rounded-lg border border-[#111827]/15 bg-white px-3 py-2 text-xs shadow-sm">
+            <p className="font-medium text-[#111827]">{project.name}</p>
+            <p className="font-mono text-[11px] text-[#4b5565] tabular-nums">
               {project.todo} todo · {project.inProgress} active · {project.completed} done
             </p>
           </div>
@@ -113,10 +113,10 @@ export function WorkspaceTopology3D({ projects = [], tasks = [] }) {
   }, [projects, tasks]);
 
   const fallbackView = (
-    <div className="h-72 flex flex-col justify-center items-center rounded-xl border border-[#171717]/8 bg-[#fafafa] p-6 text-center">
-      <Box size={18} strokeWidth={1.5} className="text-[#737373] mb-2" />
-      <p className="text-sm font-medium text-[#171717]">Workspace spatial summary</p>
-      <p className="mt-1 text-xs text-[#737373]">
+    <div className="h-72 flex flex-col justify-center items-center rounded-xl border border-[#111827]/8 bg-[#f5f7fa] p-6 text-center">
+      <Box size={18} strokeWidth={1.5} className="text-[#6b7487] mb-2" />
+      <p className="text-sm font-medium text-[#111827]">Workspace spatial summary</p>
+      <p className="mt-1 text-xs text-[#6b7487]">
         {projectNodes.length} visible projects indexed across task states
       </p>
     </div>
@@ -124,10 +124,10 @@ export function WorkspaceTopology3D({ projects = [], tasks = [] }) {
 
   if (projectNodes.length === 0) {
     return (
-      <div className="h-72 flex flex-col justify-center items-center rounded-xl border border-[#171717]/8 bg-[#fafafa] p-6 text-center">
-        <Box size={18} strokeWidth={1.5} className="text-[#737373] mb-2" />
-        <p className="text-sm font-medium text-[#171717]">No project geometry yet</p>
-        <p className="mt-1 text-xs text-[#737373]">
+      <div className="h-72 flex flex-col justify-center items-center rounded-xl border border-[#111827]/8 bg-[#f5f7fa] p-6 text-center">
+        <Box size={18} strokeWidth={1.5} className="text-[#6b7487] mb-2" />
+        <p className="text-sm font-medium text-[#111827]">No project geometry yet</p>
+        <p className="mt-1 text-xs text-[#6b7487]">
           Create a project to visualize task distribution in 3D
         </p>
       </div>
@@ -143,13 +143,13 @@ export function WorkspaceTopology3D({ projects = [], tasks = [] }) {
 
   return (
     <div className="space-y-3">
-      <div className="relative h-72 w-full overflow-hidden rounded-xl border border-[#171717]/8 bg-[#fafafa]">
+      <div className="relative h-72 w-full overflow-hidden rounded-xl border border-[#111827]/8 bg-[#f5f7fa]">
         <CanvasErrorBoundary fallback={fallbackView}>
           <Canvas shadows camera={{ position: [3.6, 3.2, 4.4], fov: 42 }}>
-            <color attach="background" args={["#fafafa"]} />
+            <color attach="background" args={["#f5f7fa"]} />
             <ambientLight intensity={0.75} />
             <directionalLight position={[5, 8, 5]} intensity={0.85} castShadow />
-            <gridHelper args={[10, 10, "#d4d4d8", "#ececef"]} position={[0, 0, 0]} />
+            <gridHelper args={[10, 10, "#cbd5e1", "#e5eaf2"]} position={[0, 0, 0]} />
 
             {projectNodes.map((node, idx) => {
               const col = idx % cols;
@@ -176,20 +176,20 @@ export function WorkspaceTopology3D({ projects = [], tasks = [] }) {
           </Canvas>
         </CanvasErrorBoundary>
 
-        <div className="pointer-events-none absolute left-3 bottom-3 rounded-md border border-[#171717]/8 bg-white/95 px-3 py-1 text-xs text-[#525252]">
+        <div className="pointer-events-none absolute left-3 bottom-3 rounded-md border border-[#111827]/8 bg-white/95 px-3 py-1 text-xs text-[#4b5565]">
           {hoveredProject
             ? `${hoveredProject.name} — click column to open`
             : "Drag to orbit · click a project column to inspect"}
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 text-xs text-[#525252]">
+      <div className="flex flex-wrap items-center gap-4 text-xs text-[#4b5565]">
         <span className="inline-flex items-center gap-2">
-          <span className="h-2 w-2 rounded-sm bg-[#737373]" />
+          <span className="h-2 w-2 rounded-sm bg-[#94a3b8]" />
           <span>Todo</span>
         </span>
         <span className="inline-flex items-center gap-2">
-          <span className="h-2 w-2 rounded-sm bg-[#2563eb]" />
+          <span className="h-2 w-2 rounded-sm bg-[#1d4ed8]" />
           <span>In Progress</span>
         </span>
         <span className="inline-flex items-center gap-2">

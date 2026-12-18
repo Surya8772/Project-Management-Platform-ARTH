@@ -12,18 +12,18 @@ function ArchitecturalCluster() {
   });
 
   const blocks = [
-    { pos: [-0.9, 0.45, -0.4], size: [0.55, 0.9, 0.55], color: "#d4d4d8" },
-    { pos: [0, 0.75, 0], size: [0.65, 1.5, 0.65], color: "#2563eb" },
-    { pos: [0.9, 0.55, 0.35], size: [0.55, 1.1, 0.55], color: "#171717" },
-    { pos: [-0.35, 0.3, 0.8], size: [0.5, 0.6, 0.5], color: "#16a34a" },
-    { pos: [0.5, 0.35, -0.75], size: [0.5, 0.7, 0.5], color: "#737373" },
+    { pos: [-0.9, 0.45, -0.4], size: [0.55, 0.9, 0.55], color: "#cbd5e1" },
+    { pos: [0, 0.75, 0], size: [0.65, 1.5, 0.65], color: "#1d4ed8" },
+    { pos: [0.9, 0.55, 0.35], size: [0.55, 1.1, 0.55], color: "#111827" },
+    { pos: [-0.35, 0.3, 0.8], size: [0.5, 0.6, 0.5], color: "#334155" },
+    { pos: [0.5, 0.35, -0.75], size: [0.5, 0.7, 0.5], color: "#94a3b8" },
   ];
 
   return (
     <group ref={groupRef} position={[0, -0.45, 0]}>
       <mesh position={[0, 0.03, 0]} receiveShadow>
         <boxGeometry args={[3.0, 0.06, 2.6]} />
-        <meshStandardMaterial color="#e4e4e7" roughness={0.75} />
+        <meshStandardMaterial color="#e2e8f0" roughness={0.75} />
       </mesh>
       {blocks.map((b, idx) => (
         <mesh key={idx} position={b.pos} castShadow receiveShadow>
@@ -40,13 +40,13 @@ export function AuthArchitectural3D() {
   if (!webglSupported) return null;
 
   return (
-    <div className="h-64 w-full rounded-xl border border-[#171717]/8 bg-[#fafafa] overflow-hidden">
+    <div className="h-64 w-full rounded-xl border border-[#111827]/8 bg-[#f5f7fa] overflow-hidden">
       <CanvasErrorBoundary fallback={null}>
         <Canvas shadows camera={{ position: [3.2, 2.4, 3.6], fov: 38 }}>
-          <color attach="background" args={["#fafafa"]} />
+          <color attach="background" args={["#f5f7fa"]} />
           <ambientLight intensity={0.8} />
           <directionalLight position={[4, 6, 4]} intensity={0.85} castShadow />
-          <gridHelper args={[6, 10, "#d4d4d8", "#ececef"]} position={[0, -0.45, 0]} />
+          <gridHelper args={[6, 10, "#cbd5e1", "#e5eaf2"]} position={[0, -0.45, 0]} />
           <ArchitecturalCluster />
         </Canvas>
       </CanvasErrorBoundary>

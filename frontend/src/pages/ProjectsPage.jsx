@@ -194,8 +194,8 @@ export function ProjectsPage() {
     <div className="space-y-8 arth-enter">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-medium tracking-tight text-[#171717]">Projects</h1>
-          <p className="mt-1 text-sm text-[#525252]">
+          <h1 className="text-2xl font-medium tracking-tight text-[#111827]">Projects</h1>
+          <p className="mt-1 text-sm text-[#4b5565]">
             Workspaces where you are an owner or invited member
           </p>
         </div>
@@ -205,7 +205,7 @@ export function ProjectsPage() {
             setFormError("");
             setCreateOpen(true);
           }}
-          className="h-9 px-4 rounded-lg bg-[#171717] text-white text-sm font-medium inline-flex items-center gap-2 hover:bg-[#27272a] transition-colors duration-150 ease-arth focus:outline-none focus:ring-2 focus:ring-[#2563eb]/40"
+          className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center gap-2 hover:bg-[#1f2937] transition-colors duration-150 ease-arth focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/40"
         >
           <Plus size={16} strokeWidth={1.5} />
           <span>New project</span>
@@ -213,11 +213,11 @@ export function ProjectsPage() {
       </div>
 
       {/* Drag-and-drop project creation zone */}
-      <section className="rounded-2xl border border-[#171717]/8 bg-white p-5 space-y-4">
+      <section className="rounded-2xl border border-[#111827]/8 bg-white p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-medium text-[#171717]">Quick add via drag and drop</h2>
-            <p className="mt-1 text-xs text-[#737373]">
+            <h2 className="text-sm font-medium text-[#111827]">Quick add via drag and drop</h2>
+            <p className="mt-1 text-xs text-[#6b7487]">
               Drag a starter blueprint or drop a .json, .md, or .txt project spec file
             </p>
           </div>
@@ -234,9 +234,9 @@ export function ProjectsPage() {
                   setFormError("");
                   setCreateOpen(true);
                 }}
-                className="h-8 px-3 rounded-lg border border-[#171717]/10 bg-[#fafafa] text-xs font-medium text-[#171717] inline-flex items-center gap-2 cursor-grab active:cursor-grabbing hover:bg-[#f4f4f5] transition-colors duration-150 ease-arth"
+                className="h-8 px-3 rounded-lg border border-[#111827]/10 bg-[#f5f7fa] text-xs font-medium text-[#111827] inline-flex items-center gap-2 cursor-grab active:cursor-grabbing hover:bg-[#eceff4] transition-colors duration-150 ease-arth"
               >
-                <GripVertical size={13} strokeWidth={1.5} className="text-[#737373]" />
+                <GripVertical size={13} strokeWidth={1.5} className="text-[#6b7487]" />
                 <span>{bp.name}</span>
               </button>
             ))}
@@ -261,8 +261,8 @@ export function ProjectsPage() {
           }}
           className={`rounded-xl border border-dashed px-4 py-5 flex flex-col sm:flex-row items-center justify-center gap-3 text-center cursor-pointer transition-colors duration-150 ease-arth ${
             dropActive
-              ? "border-[#2563eb] bg-[#eff6ff]/70 text-[#1d4ed8]"
-              : "border-[#171717]/15 bg-[#fafafa] text-[#525252] hover:bg-[#f4f4f5]/70"
+              ? "border-[#1d4ed8] bg-[#eff6ff]/70 text-[#1d4ed8]"
+              : "border-[#111827]/15 bg-[#f5f7fa] text-[#4b5565] hover:bg-[#eceff4]/70"
           }`}
         >
           <Upload size={16} strokeWidth={1.5} className="shrink-0" />
@@ -294,7 +294,7 @@ export function ProjectsPage() {
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="h-9 px-4 rounded-lg bg-[#171717] text-white text-sm font-medium inline-flex items-center gap-2 hover:bg-[#27272a]"
+              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center gap-2 hover:bg-[#1f2937]"
             >
               <Plus size={16} strokeWidth={1.5} />
               <span>Create project</span>
@@ -307,30 +307,30 @@ export function ProjectsPage() {
             <Link
               key={project.id}
               to={`/projects/${project.id}`}
-              className="rounded-2xl border border-[#171717]/8 bg-white p-5 flex flex-col justify-between hover:border-[#171717]/20 transition-colors duration-150 ease-arth"
+              className="rounded-2xl border border-[#111827]/8 bg-white p-5 flex flex-col justify-between hover:border-[#111827]/20 transition-colors duration-150 ease-arth"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <h2 className="text-base font-medium text-[#171717] truncate">
+                  <h2 className="text-base font-medium text-[#111827] truncate">
                     {project.name}
                   </h2>
-                  <span className="font-mono text-xs text-[#737373] tabular-nums shrink-0">
+                  <span className="font-mono text-xs text-[#6b7487] tabular-nums shrink-0">
                     #{project.id}
                   </span>
                 </div>
-                <p className="mt-2 text-sm text-[#525252] line-clamp-2 min-h-10">
+                <p className="mt-2 text-sm text-[#4b5565] line-clamp-2 min-h-10">
                   {project.description || "No description provided"}
                 </p>
               </div>
 
-              <div className="mt-4 pt-4 border-t border-[#171717]/8 space-y-2 text-xs text-[#525252]">
+              <div className="mt-4 pt-4 border-t border-[#111827]/8 space-y-2 text-xs text-[#4b5565]">
                 <div className="flex items-center justify-between">
                   <span className="truncate">Owner: {project.owner?.name}</span>
-                  <span className="font-mono text-[#737373] tabular-nums">
+                  <span className="font-mono text-[#6b7487] tabular-nums">
                     {formatDate(project.created_at)}
                   </span>
                 </div>
-                <div className="flex items-center gap-4 font-mono text-[#737373] tabular-nums">
+                <div className="flex items-center gap-4 font-mono text-[#6b7487] tabular-nums">
                   <span className="inline-flex items-center gap-2">
                     <Users size={14} strokeWidth={1.5} />
                     <span>{project.member_count} members</span>
@@ -356,15 +356,15 @@ export function ProjectsPage() {
             onDrop={handleModalDrop}
             className={`rounded-lg border border-dashed px-3 py-3 text-xs text-center transition-colors duration-150 ease-arth ${
               modalDropActive
-                ? "border-[#2563eb] bg-[#eff6ff]/70 text-[#1d4ed8]"
-                : "border-[#171717]/15 bg-[#fafafa] text-[#737373]"
+                ? "border-[#1d4ed8] bg-[#eff6ff]/70 text-[#1d4ed8]"
+                : "border-[#111827]/15 bg-[#f5f7fa] text-[#6b7487]"
             }`}
           >
             Drop a .json, .md, or .txt file here to prefill fields
           </div>
 
           <div>
-            <label htmlFor="proj-name" className="block text-xs font-medium text-[#525252] mb-2">
+            <label htmlFor="proj-name" className="block text-xs font-medium text-[#4b5565] mb-2">
               Project name
             </label>
             <input
@@ -373,12 +373,12 @@ export function ProjectsPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Core API Platform"
-              className="w-full h-10 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none focus:ring-2 focus:ring-[#2563eb]/20"
+              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
             />
           </div>
 
           <div>
-            <label htmlFor="proj-desc" className="block text-xs font-medium text-[#525252] mb-2">
+            <label htmlFor="proj-desc" className="block text-xs font-medium text-[#4b5565] mb-2">
               Description
             </label>
             <textarea
@@ -387,7 +387,7 @@ export function ProjectsPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Scope, goals, and key deliverables"
-              className="w-full rounded-lg border border-[#171717]/12 bg-white p-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none focus:ring-2 focus:ring-[#2563eb]/20"
+              className="w-full rounded-lg border border-[#111827]/12 bg-white p-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
             />
           </div>
 
@@ -395,14 +395,14 @@ export function ProjectsPage() {
             <button
               type="button"
               onClick={() => setCreateOpen(false)}
-              className="h-9 px-4 rounded-lg border border-[#171717]/12 bg-white text-sm font-medium text-[#525252] hover:bg-[#f4f4f5]"
+              className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565] hover:bg-[#eceff4]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={creating}
-              className="h-9 px-4 rounded-lg bg-[#171717] text-white text-sm font-medium hover:bg-[#27272a] disabled:opacity-50"
+              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium hover:bg-[#1f2937] disabled:opacity-50"
             >
               {creating ? "Creating" : "Create project"}
             </button>

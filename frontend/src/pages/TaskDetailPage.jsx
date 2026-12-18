@@ -140,7 +140,7 @@ export function TaskDetailPage() {
       <div className="space-y-4">
         <Link
           to="/tasks"
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#525252] hover:text-[#171717]"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#4b5565] hover:text-[#111827]"
         >
           <ArrowLeft size={16} strokeWidth={1.5} />
           <span>Back to tasks</span>
@@ -159,7 +159,7 @@ export function TaskDetailPage() {
       <div>
         <Link
           to={`/projects/${task.project_id}`}
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#737373] hover:text-[#171717] mb-3"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#6b7487] hover:text-[#111827] mb-3"
         >
           <ArrowLeft size={14} strokeWidth={1.5} />
           <span>{task.project_name}</span>
@@ -170,11 +170,11 @@ export function TaskDetailPage() {
             <div className="flex flex-wrap items-center gap-3">
               <StatusBadge status={task.status} />
               <PriorityTag priority={task.priority} />
-              <span className="font-mono text-xs text-[#737373] tabular-nums">
+              <span className="font-mono text-xs text-[#6b7487] tabular-nums">
                 Task #{task.id}
               </span>
             </div>
-            <h1 className="mt-2 text-2xl font-medium tracking-tight text-[#171717]">
+            <h1 className="mt-2 text-2xl font-medium tracking-tight text-[#111827]">
               {task.title}
             </h1>
           </div>
@@ -188,7 +188,7 @@ export function TaskDetailPage() {
               disabled={saving}
               value={task.status}
               onChange={(e) => handleQuickStatusChange(e.target.value)}
-              className="h-9 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm font-medium text-[#171717] focus:border-[#2563eb] focus:outline-none disabled:opacity-50"
+              className="h-9 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm font-medium text-[#111827] focus:border-[#1d4ed8] focus:outline-none disabled:opacity-50"
             >
               {STATUS_OPTIONS.map((s) => (
                 <option key={s} value={s}>
@@ -219,26 +219,26 @@ export function TaskDetailPage() {
       )}
 
       {/* Metadata card */}
-      <div className="rounded-2xl border border-[#171717]/8 bg-white p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+      <div className="rounded-2xl border border-[#111827]/8 bg-white p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
         <div>
-          <p className="text-xs text-[#737373]">Creator</p>
-          <p className="mt-1 font-medium text-[#171717]">{task.created_by?.name}</p>
+          <p className="text-xs text-[#6b7487]">Creator</p>
+          <p className="mt-1 font-medium text-[#111827]">{task.created_by?.name}</p>
         </div>
         <div>
-          <p className="text-xs text-[#737373]">Assignee</p>
-          <p className="mt-1 font-medium text-[#171717]">
+          <p className="text-xs text-[#6b7487]">Assignee</p>
+          <p className="mt-1 font-medium text-[#111827]">
             {task.assignee ? task.assignee.name : "Unassigned"}
           </p>
         </div>
         <div>
-          <p className="text-xs text-[#737373]">Created</p>
-          <p className="mt-1 font-mono text-xs text-[#525252] tabular-nums">
+          <p className="text-xs text-[#6b7487]">Created</p>
+          <p className="mt-1 font-mono text-xs text-[#4b5565] tabular-nums">
             {formatDateTime(task.created_at)}
           </p>
         </div>
         <div>
-          <p className="text-xs text-[#737373]">Updated</p>
-          <p className="mt-1 font-mono text-xs text-[#525252] tabular-nums">
+          <p className="text-xs text-[#6b7487]">Updated</p>
+          <p className="mt-1 font-mono text-xs text-[#4b5565] tabular-nums">
             {formatDateTime(task.updated_at)}
           </p>
         </div>
@@ -247,18 +247,18 @@ export function TaskDetailPage() {
       {/* Edit form */}
       <form
         onSubmit={handleSaveEdit}
-        className="rounded-2xl border border-[#171717]/8 bg-white p-6 space-y-4"
+        className="rounded-2xl border border-[#111827]/8 bg-white p-6 space-y-4"
         noValidate
       >
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#171717]/8">
-          <h2 className="text-base font-medium text-[#171717]">Task details</h2>
-          <span className="text-xs text-[#737373]">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#111827]/8">
+          <h2 className="text-base font-medium text-[#111827]">Task details</h2>
+          <span className="text-xs text-[#6b7487]">
             Completion requires assignee, title, and description
           </span>
         </div>
 
         <div>
-          <label htmlFor="detail-title" className="block text-xs font-medium text-[#525252] mb-2">
+          <label htmlFor="detail-title" className="block text-xs font-medium text-[#4b5565] mb-2">
             Title
           </label>
           <input
@@ -266,12 +266,12 @@ export function TaskDetailPage() {
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full h-10 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none focus:ring-2 focus:ring-[#2563eb]/20"
+            className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
           />
         </div>
 
         <div>
-          <label htmlFor="detail-desc" className="block text-xs font-medium text-[#525252] mb-2">
+          <label htmlFor="detail-desc" className="block text-xs font-medium text-[#4b5565] mb-2">
             Description
           </label>
           <textarea
@@ -280,20 +280,20 @@ export function TaskDetailPage() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Add full task details before completing"
-            className="w-full rounded-lg border border-[#171717]/12 bg-white p-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none focus:ring-2 focus:ring-[#2563eb]/20"
+            className="w-full rounded-lg border border-[#111827]/12 bg-white p-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label htmlFor="detail-assignee" className="block text-xs font-medium text-[#525252] mb-2">
+            <label htmlFor="detail-assignee" className="block text-xs font-medium text-[#4b5565] mb-2">
               Assignee
             </label>
             <select
               id="detail-assignee"
               value={assigneeId}
               onChange={(e) => setAssigneeId(e.target.value)}
-              className="w-full h-10 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
+              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
             >
               <option value="">Unassigned</option>
               {members.map((m) => (
@@ -305,14 +305,14 @@ export function TaskDetailPage() {
           </div>
 
           <div>
-            <label htmlFor="detail-status" className="block text-xs font-medium text-[#525252] mb-2">
+            <label htmlFor="detail-status" className="block text-xs font-medium text-[#4b5565] mb-2">
               Status
             </label>
             <select
               id="detail-status"
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="w-full h-10 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
+              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
             >
               {STATUS_OPTIONS.map((s) => (
                 <option key={s} value={s}>
@@ -323,14 +323,14 @@ export function TaskDetailPage() {
           </div>
 
           <div>
-            <label htmlFor="detail-priority" className="block text-xs font-medium text-[#525252] mb-2">
+            <label htmlFor="detail-priority" className="block text-xs font-medium text-[#4b5565] mb-2">
               Priority
             </label>
             <select
               id="detail-priority"
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
-              className="w-full h-10 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
+              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
             >
               {PRIORITY_OPTIONS.map((p) => (
                 <option key={p} value={p}>
@@ -341,7 +341,7 @@ export function TaskDetailPage() {
           </div>
 
           <div>
-            <label htmlFor="detail-due" className="block text-xs font-medium text-[#525252] mb-2">
+            <label htmlFor="detail-due" className="block text-xs font-medium text-[#4b5565] mb-2">
               Due date
             </label>
             <input
@@ -349,7 +349,7 @@ export function TaskDetailPage() {
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="w-full h-10 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
+              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
             />
           </div>
         </div>
@@ -358,7 +358,7 @@ export function TaskDetailPage() {
           <button
             type="submit"
             disabled={saving}
-            className="h-9 px-4 rounded-lg bg-[#171717] text-white text-sm font-medium hover:bg-[#27272a] disabled:opacity-50"
+            className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium hover:bg-[#1f2937] disabled:opacity-50"
           >
             {saving ? "Saving" : "Save changes"}
           </button>

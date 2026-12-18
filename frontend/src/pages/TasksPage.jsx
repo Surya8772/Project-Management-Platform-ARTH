@@ -91,8 +91,8 @@ export function TasksPage() {
   return (
     <div className="space-y-8 arth-enter">
       <div>
-        <h1 className="text-2xl font-medium tracking-tight text-[#171717]">My tasks</h1>
-        <p className="mt-1 text-sm text-[#525252]">
+        <h1 className="text-2xl font-medium tracking-tight text-[#111827]">My tasks</h1>
+        <p className="mt-1 text-sm text-[#4b5565]">
           Search and filter tasks across all projects you belong to
         </p>
       </div>
@@ -100,17 +100,17 @@ export function TasksPage() {
       {/* Filters bar */}
       <form
         onSubmit={handleSearchSubmit}
-        className="rounded-2xl border border-[#171717]/8 bg-white p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end"
+        className="rounded-2xl border border-[#111827]/8 bg-white p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end"
       >
         <div className="lg:col-span-4">
-          <label htmlFor="task-search" className="block text-xs font-medium text-[#525252] mb-2">
+          <label htmlFor="task-search" className="block text-xs font-medium text-[#4b5565] mb-2">
             Search
           </label>
           <div className="relative">
             <Search
               size={15}
               strokeWidth={1.5}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737373]"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7487]"
             />
             <input
               id="task-search"
@@ -118,20 +118,20 @@ export function TasksPage() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search title or description"
-              className="w-full h-9 rounded-lg border border-[#171717]/12 bg-white pl-9 pr-3 text-sm text-[#171717] placeholder:text-[#a1a1aa] focus:border-[#2563eb] focus:outline-none"
+              className="w-full h-9 rounded-lg border border-[#111827]/12 bg-white pl-9 pr-3 text-sm text-[#111827] placeholder:text-[#9ca3af] focus:border-[#1d4ed8] focus:outline-none"
             />
           </div>
         </div>
 
         <div className="lg:col-span-2">
-          <label htmlFor="filter-status" className="block text-xs font-medium text-[#525252] mb-2">
+          <label htmlFor="filter-status" className="block text-xs font-medium text-[#4b5565] mb-2">
             Status
           </label>
           <select
             id="filter-status"
             value={filters.status}
             onChange={(e) => applyFilter({ status: e.target.value })}
-            className="w-full h-9 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
+            className="w-full h-9 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
           >
             <option value="">All statuses</option>
             {STATUS_OPTIONS.map((s) => (
@@ -143,14 +143,14 @@ export function TasksPage() {
         </div>
 
         <div className="lg:col-span-2">
-          <label htmlFor="filter-priority" className="block text-xs font-medium text-[#525252] mb-2">
+          <label htmlFor="filter-priority" className="block text-xs font-medium text-[#4b5565] mb-2">
             Priority
           </label>
           <select
             id="filter-priority"
             value={filters.priority}
             onChange={(e) => applyFilter({ priority: e.target.value })}
-            className="w-full h-9 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
+            className="w-full h-9 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
           >
             <option value="">All priorities</option>
             {PRIORITY_OPTIONS.map((p) => (
@@ -162,14 +162,14 @@ export function TasksPage() {
         </div>
 
         <div className="lg:col-span-2">
-          <label htmlFor="filter-project" className="block text-xs font-medium text-[#525252] mb-2">
+          <label htmlFor="filter-project" className="block text-xs font-medium text-[#4b5565] mb-2">
             Project
           </label>
           <select
             id="filter-project"
             value={filters.project_id}
             onChange={(e) => applyFilter({ project_id: e.target.value })}
-            className="w-full h-9 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
+            className="w-full h-9 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
           >
             <option value="">All projects</option>
             {projects.map((p) => (
@@ -183,14 +183,14 @@ export function TasksPage() {
         <div className="lg:col-span-2 flex items-center gap-2">
           <button
             type="submit"
-            className="flex-1 h-9 px-3 rounded-lg bg-[#171717] text-white text-sm font-medium hover:bg-[#27272a]"
+            className="flex-1 h-9 px-3 rounded-lg bg-[#111827] text-white text-sm font-medium hover:bg-[#1f2937]"
           >
             Apply
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="h-9 px-3 rounded-lg border border-[#171717]/12 bg-white text-sm font-medium text-[#525252] hover:bg-[#f4f4f5]"
+            className="h-9 px-3 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565] hover:bg-[#eceff4]"
           >
             Reset
           </button>
@@ -208,11 +208,11 @@ export function TasksPage() {
           description="Try clearing filters or create a task inside one of your projects."
         />
       ) : (
-        <div className="rounded-2xl border border-[#171717]/8 bg-white overflow-hidden">
+        <div className="rounded-2xl border border-[#111827]/8 bg-white overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#171717]/8 bg-[#fafafa] text-xs font-medium text-[#737373]">
+                <tr className="border-b border-[#111827]/8 bg-[#f5f7fa] text-xs font-medium text-[#6b7487]">
                   <th className="py-3 px-4">Task</th>
                   <th className="py-3 px-4">Project</th>
                   <th className="py-3 px-4">Status</th>
@@ -221,18 +221,18 @@ export function TasksPage() {
                   <th className="py-3 px-4 text-right">Due date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#171717]/8 text-sm">
+              <tbody className="divide-y divide-[#111827]/8 text-sm">
                 {tasks.map((task) => (
                   <tr
                     key={task.id}
-                    className="hover:bg-[#fafafa] transition-colors duration-150 ease-arth"
+                    className="hover:bg-[#f5f7fa] transition-colors duration-150 ease-arth"
                   >
-                    <td className="py-3 px-4 font-medium text-[#171717]">
-                      <Link to={`/tasks/${task.id}`} className="hover:text-[#2563eb]">
+                    <td className="py-3 px-4 font-medium text-[#111827]">
+                      <Link to={`/tasks/${task.id}`} className="hover:text-[#1d4ed8]">
                         {task.title}
                       </Link>
                     </td>
-                    <td className="py-3 px-4 text-[#525252]">
+                    <td className="py-3 px-4 text-[#4b5565]">
                       <Link to={`/projects/${task.project_id}`} className="hover:underline">
                         {task.project_name}
                       </Link>
@@ -243,10 +243,10 @@ export function TasksPage() {
                     <td className="py-3 px-4">
                       <PriorityTag priority={task.priority} />
                     </td>
-                    <td className="py-3 px-4 text-[#525252]">
+                    <td className="py-3 px-4 text-[#4b5565]">
                       {task.assignee ? task.assignee.name : "Unassigned"}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono text-xs text-[#737373] tabular-nums">
+                    <td className="py-3 px-4 text-right font-mono text-xs text-[#6b7487] tabular-nums">
                       {formatDate(task.due_date)}
                     </td>
                   </tr>
@@ -255,7 +255,7 @@ export function TasksPage() {
             </table>
           </div>
 
-          <div className="border-t border-[#171717]/8 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[#525252]">
+          <div className="border-t border-[#111827]/8 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[#4b5565]">
             <span className="font-mono tabular-nums">
               Page {meta.current_page} of {Math.max(1, meta.total_pages)} · {meta.total_records}{" "}
               records
@@ -266,7 +266,7 @@ export function TasksPage() {
                 type="button"
                 disabled={meta.current_page <= 1}
                 onClick={() => setFilters((prev) => ({ ...prev, page: prev.page - 1 }))}
-                className="h-8 px-3 rounded-lg border border-[#171717]/12 bg-white inline-flex items-center gap-1 disabled:opacity-40 hover:bg-[#f4f4f5]"
+                className="h-8 px-3 rounded-lg border border-[#111827]/12 bg-white inline-flex items-center gap-1 disabled:opacity-40 hover:bg-[#eceff4]"
               >
                 <ChevronLeft size={14} strokeWidth={1.5} />
                 <span>Previous</span>
@@ -275,7 +275,7 @@ export function TasksPage() {
                 type="button"
                 disabled={meta.current_page >= meta.total_pages}
                 onClick={() => setFilters((prev) => ({ ...prev, page: prev.page + 1 }))}
-                className="h-8 px-3 rounded-lg border border-[#171717]/12 bg-white inline-flex items-center gap-1 disabled:opacity-40 hover:bg-[#f4f4f5]"
+                className="h-8 px-3 rounded-lg border border-[#111827]/12 bg-white inline-flex items-center gap-1 disabled:opacity-40 hover:bg-[#eceff4]"
               >
                 <span>Next</span>
                 <ChevronRight size={14} strokeWidth={1.5} />

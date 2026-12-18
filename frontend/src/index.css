@@ -4,12 +4,12 @@
 
 /*
  * Design system grounded in unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
- * Light graphite neutral ramp, 4px spatial rhythm, tabular figures, quiet chrome.
+ * Light ink neutral ramp, 4px spatial rhythm, tabular figures, quiet chrome.
  */
 @layer base {
   body {
-    background-color: #fafafa;
-    color: #171717;
+    background-color: #f5f7fa;
+    color: #111827;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 

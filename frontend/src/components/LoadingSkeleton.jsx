@@ -4,10 +4,10 @@ export function LoadingSkeleton({ rows = 4 }) {
       {Array.from({ length: rows }).map((_, idx) => (
         <div
           key={idx}
-          className="h-14 rounded-xl border border-[#171717]/8 bg-white p-4 flex items-center justify-between"
+          className="h-14 rounded-xl border border-[#111827]/8 bg-white p-4 flex items-center justify-between"
         >
-          <div className="h-4 w-48 rounded bg-[#f4f4f5]" />
-          <div className="h-4 w-20 rounded bg-[#f4f4f5]" />
+          <div className="h-4 w-48 rounded bg-[#eceff4]" />
+          <div className="h-4 w-20 rounded bg-[#eceff4]" />
         </div>
       ))}
     </div>

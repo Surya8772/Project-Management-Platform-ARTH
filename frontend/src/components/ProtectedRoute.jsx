@@ -7,9 +7,9 @@ export function ProtectedRoute({ children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#fafafa]">
-        <div className="flex items-center gap-3 text-sm text-[#525252]">
-          <span className="h-4 w-4 rounded-full border-2 border-[#d4d4d8] border-t-[#171717] animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-[#f5f7fa]">
+        <div className="flex items-center gap-3 text-sm text-[#4b5565]">
+          <span className="h-4 w-4 rounded-full border-2 border-[#d5dce6] border-t-[#111827] animate-spin" />
           <span>Verifying session</span>
         </div>
       </div>
@@ -28,9 +28,9 @@ export function PublicOnlyRoute({ children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#fafafa]">
-        <div className="flex items-center gap-3 text-sm text-[#525252]">
-          <span className="h-4 w-4 rounded-full border-2 border-[#d4d4d8] border-t-[#171717] animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-[#f5f7fa]">
+        <div className="flex items-center gap-3 text-sm text-[#4b5565]">
+          <span className="h-4 w-4 rounded-full border-2 border-[#d5dce6] border-t-[#111827] animate-spin" />
           <span>Loading workspace</span>
         </div>
       </div>

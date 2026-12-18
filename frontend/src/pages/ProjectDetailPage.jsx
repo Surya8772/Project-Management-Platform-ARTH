@@ -215,7 +215,7 @@ export function ProjectDetailPage() {
       <div className="space-y-4">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#525252] hover:text-[#171717]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4b5565] hover:text-[#111827]"
         >
           <ArrowLeft size={16} strokeWidth={1.5} />
           <span>Back to projects</span>
@@ -232,7 +232,7 @@ export function ProjectDetailPage() {
       <div>
         <Link
           to="/projects"
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#737373] hover:text-[#171717] mb-3"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#6b7487] hover:text-[#111827] mb-3"
         >
           <ArrowLeft size={14} strokeWidth={1.5} />
           <span>Projects</span>
@@ -240,13 +240,13 @@ export function ProjectDetailPage() {
 
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 max-w-2xl">
-            <h1 className="text-2xl font-medium tracking-tight text-[#171717]">
+            <h1 className="text-2xl font-medium tracking-tight text-[#111827]">
               {project.name}
             </h1>
-            <p className="mt-1 text-sm text-[#525252]">
+            <p className="mt-1 text-sm text-[#4b5565]">
               {project.description || "No description"}
             </p>
-            <p className="mt-2 text-xs font-mono text-[#737373] tabular-nums">
+            <p className="mt-2 text-xs font-mono text-[#6b7487] tabular-nums">
               Owner: {project.owner?.name} · Created {formatDate(project.created_at)}
             </p>
           </div>
@@ -258,7 +258,7 @@ export function ProjectDetailPage() {
                 setTaskError("");
                 setTaskOpen(true);
               }}
-              className="h-9 px-4 rounded-lg bg-[#171717] text-white text-sm font-medium inline-flex items-center gap-2 hover:bg-[#27272a] transition-colors duration-150 ease-arth"
+              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center gap-2 hover:bg-[#1f2937] transition-colors duration-150 ease-arth"
             >
               <Plus size={16} strokeWidth={1.5} />
               <span>New task</span>
@@ -269,7 +269,7 @@ export function ProjectDetailPage() {
                 <button
                   type="button"
                   onClick={openEditModal}
-                  className="h-9 px-4 rounded-lg border border-[#171717]/12 bg-white text-sm font-medium text-[#171717] inline-flex items-center gap-2 hover:bg-[#f4f4f5] transition-colors duration-150 ease-arth"
+                  className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#111827] inline-flex items-center gap-2 hover:bg-[#eceff4] transition-colors duration-150 ease-arth"
                 >
                   <Pencil size={15} strokeWidth={1.5} />
                   <span>Edit project</span>
@@ -292,33 +292,33 @@ export function ProjectDetailPage() {
 
       {/* Summary strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="rounded-xl border border-[#171717]/8 bg-white p-5">
-          <p className="text-xs text-[#737373]">Total tasks</p>
-          <p className="mt-2 text-2xl font-medium tabular-nums text-[#171717]">{summary.total}</p>
+        <div className="rounded-xl border border-[#111827]/8 bg-white p-5">
+          <p className="text-xs text-[#6b7487]">Total tasks</p>
+          <p className="mt-2 text-2xl font-medium tabular-nums text-[#111827]">{summary.total}</p>
         </div>
-        <div className="rounded-xl border border-[#171717]/8 bg-white p-5">
-          <p className="text-xs text-[#737373]">Todo</p>
-          <p className="mt-2 text-2xl font-medium tabular-nums text-[#171717]">{summary.todo}</p>
+        <div className="rounded-xl border border-[#111827]/8 bg-white p-5">
+          <p className="text-xs text-[#6b7487]">Todo</p>
+          <p className="mt-2 text-2xl font-medium tabular-nums text-[#111827]">{summary.todo}</p>
         </div>
-        <div className="rounded-xl border border-[#171717]/8 bg-white p-5">
-          <p className="text-xs text-[#737373]">In Progress</p>
-          <p className="mt-2 text-2xl font-medium tabular-nums text-[#2563eb]">
+        <div className="rounded-xl border border-[#111827]/8 bg-white p-5">
+          <p className="text-xs text-[#6b7487]">In Progress</p>
+          <p className="mt-2 text-2xl font-medium tabular-nums text-[#111827]">
             {summary.in_progress}
           </p>
         </div>
-        <div className="rounded-xl border border-[#171717]/8 bg-white p-5">
-          <p className="text-xs text-[#737373]">Completed</p>
-          <p className="mt-2 text-2xl font-medium tabular-nums text-[#16a34a]">
+        <div className="rounded-xl border border-[#111827]/8 bg-white p-5">
+          <p className="text-xs text-[#6b7487]">Completed</p>
+          <p className="mt-2 text-2xl font-medium tabular-nums text-[#111827]">
             {summary.completed}
           </p>
         </div>
       </div>
 
       {/* 3D Task Matrix */}
-      <section className="rounded-2xl border border-[#171717]/8 bg-white p-6">
+      <section className="rounded-2xl border border-[#111827]/8 bg-white p-6">
         <div className="mb-4">
-          <h2 className="text-base font-medium text-[#171717]">3D task workflow matrix</h2>
-          <p className="text-xs text-[#737373]">
+          <h2 className="text-base font-medium text-[#111827]">3D task workflow matrix</h2>
+          <p className="text-xs text-[#6b7487]">
             Spatial view grouped by status lane with height encoded by priority
           </p>
         </div>
@@ -327,10 +327,10 @@ export function ProjectDetailPage() {
 
       {/* Tasks + Members */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <section className="lg:col-span-8 rounded-2xl border border-[#171717]/8 bg-white p-6">
+        <section className="lg:col-span-8 rounded-2xl border border-[#111827]/8 bg-white p-6">
           <div className="flex items-center justify-between gap-4 mb-4">
-            <h2 className="text-base font-medium text-[#171717]">Project tasks</h2>
-            <span className="font-mono text-xs text-[#737373] tabular-nums">
+            <h2 className="text-base font-medium text-[#111827]">Project tasks</h2>
+            <span className="font-mono text-xs text-[#6b7487] tabular-nums">
               {tasks.length} total
             </span>
           </div>
@@ -342,16 +342,16 @@ export function ProjectDetailPage() {
               description="Create the first task and assign it to a project member."
             />
           ) : (
-            <div className="divide-y divide-[#171717]/8">
+            <div className="divide-y divide-[#111827]/8">
               {tasks.map((task) => (
                 <Link
                   key={task.id}
                   to={`/tasks/${task.id}`}
-                  className="py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-[#fafafa] rounded-lg transition-colors duration-150 ease-arth"
+                  className="py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-[#f5f7fa] rounded-lg transition-colors duration-150 ease-arth"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-[#171717] truncate">{task.title}</p>
-                    <p className="mt-1 text-xs text-[#737373] truncate">
+                    <p className="text-sm font-medium text-[#111827] truncate">{task.title}</p>
+                    <p className="mt-1 text-xs text-[#6b7487] truncate">
                       Assignee: {task.assignee ? task.assignee.name : "Unassigned"} · Due{" "}
                       {formatDate(task.due_date)}
                     </p>
@@ -366,11 +366,11 @@ export function ProjectDetailPage() {
           )}
         </section>
 
-        <section className="lg:col-span-4 rounded-2xl border border-[#171717]/8 bg-white p-6">
+        <section className="lg:col-span-4 rounded-2xl border border-[#111827]/8 bg-white p-6">
           <div className="flex items-center justify-between gap-2 mb-4">
             <div>
-              <h2 className="text-base font-medium text-[#171717]">Members</h2>
-              <p className="font-mono text-xs text-[#737373] tabular-nums">
+              <h2 className="text-base font-medium text-[#111827]">Members</h2>
+              <p className="font-mono text-xs text-[#6b7487] tabular-nums">
                 {project.members?.length || 0} collaborators
               </p>
             </div>
@@ -381,7 +381,7 @@ export function ProjectDetailPage() {
                   setMemberError("");
                   setMemberOpen(true);
                 }}
-                className="h-8 px-3 rounded-lg border border-[#171717]/12 bg-white text-xs font-medium text-[#171717] inline-flex items-center gap-2 hover:bg-[#f4f4f5]"
+                className="h-8 px-3 rounded-lg border border-[#111827]/12 bg-white text-xs font-medium text-[#111827] inline-flex items-center gap-2 hover:bg-[#eceff4]"
               >
                 <UserPlus size={14} strokeWidth={1.5} />
                 <span>Add</span>
@@ -389,17 +389,17 @@ export function ProjectDetailPage() {
             )}
           </div>
 
-          <ul className="divide-y divide-[#171717]/8">
+          <ul className="divide-y divide-[#111827]/8">
             {(project.members || []).map((member) => (
               <li key={member.id} className="py-3 flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <p className="text-sm font-medium text-[#171717] truncate">{member.name}</p>
+                    <p className="text-sm font-medium text-[#111827] truncate">{member.name}</p>
                     {member.is_owner && (
-                      <span className="font-mono text-[11px] text-[#2563eb]">Owner</span>
+                      <span className="font-mono text-[11px] text-[#1d4ed8]">Owner</span>
                     )}
                   </div>
-                  <p className="text-xs text-[#737373] truncate">{member.email}</p>
+                  <p className="text-xs text-[#6b7487] truncate">{member.email}</p>
                 </div>
 
                 {isOwner && !member.is_owner && (
@@ -407,7 +407,7 @@ export function ProjectDetailPage() {
                     type="button"
                     onClick={() => handleRemoveMember(member)}
                     aria-label={`Remove ${member.name}`}
-                    className="h-7 w-7 inline-flex items-center justify-center rounded-md text-[#737373] hover:bg-[#dc2626]/10 hover:text-[#dc2626] transition-colors duration-150 ease-arth"
+                    className="h-7 w-7 inline-flex items-center justify-center rounded-md text-[#6b7487] hover:bg-[#dc2626]/10 hover:text-[#dc2626] transition-colors duration-150 ease-arth"
                   >
                     <X size={14} strokeWidth={1.5} />
                   </button>
@@ -423,7 +423,7 @@ export function ProjectDetailPage() {
         <form onSubmit={handleUpdateProject} className="space-y-4" noValidate>
           {editError && <ErrorBanner message={editError} onDismiss={() => setEditError("")} />}
           <div>
-            <label htmlFor="edit-proj-name" className="block text-xs font-medium text-[#525252] mb-2">
+            <label htmlFor="edit-proj-name" className="block text-xs font-medium text-[#4b5565] mb-2">
               Project name
             </label>
             <input
@@ -431,11 +431,11 @@ export function ProjectDetailPage() {
               type="text"
               value={editName}
               onChange={(e) => setEditName(e.target.value)}
-              className="w-full h-10 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none focus:ring-2 focus:ring-[#2563eb]/20"
+              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
             />
           </div>
           <div>
-            <label htmlFor="edit-proj-desc" className="block text-xs font-medium text-[#525252] mb-2">
+            <label htmlFor="edit-proj-desc" className="block text-xs font-medium text-[#4b5565] mb-2">
               Description
             </label>
             <textarea
@@ -443,21 +443,21 @@ export function ProjectDetailPage() {
               rows={3}
               value={editDescription}
               onChange={(e) => setEditDescription(e.target.value)}
-              className="w-full rounded-lg border border-[#171717]/12 bg-white p-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none focus:ring-2 focus:ring-[#2563eb]/20"
+              className="w-full rounded-lg border border-[#111827]/12 bg-white p-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
             />
           </div>
           <div className="flex justify-end gap-3 pt-2">
             <button
               type="button"
               onClick={() => setEditOpen(false)}
-              className="h-9 px-4 rounded-lg border border-[#171717]/12 bg-white text-sm font-medium text-[#525252]"
+              className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={savingProject}
-              className="h-9 px-4 rounded-lg bg-[#171717] text-white text-sm font-medium hover:bg-[#27272a] disabled:opacity-50"
+              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium hover:bg-[#1f2937] disabled:opacity-50"
             >
               {savingProject ? "Saving" : "Save changes"}
             </button>
@@ -470,7 +470,7 @@ export function ProjectDetailPage() {
         <form onSubmit={handleAddMember} className="space-y-4" noValidate>
           {memberError && <ErrorBanner message={memberError} onDismiss={() => setMemberError("")} />}
 
-          <div className="inline-flex rounded-lg border border-[#171717]/12 bg-[#fafafa] p-1">
+          <div className="inline-flex rounded-lg border border-[#111827]/12 bg-[#f5f7fa] p-1">
             <button
               type="button"
               onClick={() => {
@@ -478,7 +478,7 @@ export function ProjectDetailPage() {
                 setMemberValue("");
               }}
               className={`h-7 px-3 rounded-md text-xs font-medium ${
-                memberMode === "email" ? "bg-white text-[#171717] shadow-sm" : "text-[#525252]"
+                memberMode === "email" ? "bg-white text-[#111827] shadow-sm" : "text-[#4b5565]"
               }`}
             >
               By email
@@ -490,7 +490,7 @@ export function ProjectDetailPage() {
                 setMemberValue("");
               }}
               className={`h-7 px-3 rounded-md text-xs font-medium ${
-                memberMode === "user_id" ? "bg-white text-[#171717] shadow-sm" : "text-[#525252]"
+                memberMode === "user_id" ? "bg-white text-[#111827] shadow-sm" : "text-[#4b5565]"
               }`}
             >
               By user ID
@@ -498,7 +498,7 @@ export function ProjectDetailPage() {
           </div>
 
           <div>
-            <label htmlFor="add-member-val" className="block text-xs font-medium text-[#525252] mb-2">
+            <label htmlFor="add-member-val" className="block text-xs font-medium text-[#4b5565] mb-2">
               {memberMode === "email" ? "User email" : "User ID"}
             </label>
             <input
@@ -507,7 +507,7 @@ export function ProjectDetailPage() {
               value={memberValue}
               onChange={(e) => setMemberValue(e.target.value)}
               placeholder={memberMode === "email" ? "teammate@company.com" : "2"}
-              className="w-full h-10 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none focus:ring-2 focus:ring-[#2563eb]/20"
+              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
             />
           </div>
 
@@ -515,14 +515,14 @@ export function ProjectDetailPage() {
             <button
               type="button"
               onClick={() => setMemberOpen(false)}
-              className="h-9 px-4 rounded-lg border border-[#171717]/12 bg-white text-sm font-medium text-[#525252]"
+              className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={addingMember}
-              className="h-9 px-4 rounded-lg bg-[#171717] text-white text-sm font-medium hover:bg-[#27272a] disabled:opacity-50"
+              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium hover:bg-[#1f2937] disabled:opacity-50"
             >
               {addingMember ? "Adding" : "Add member"}
             </button>
@@ -536,7 +536,7 @@ export function ProjectDetailPage() {
           {taskError && <ErrorBanner message={taskError} onDismiss={() => setTaskError("")} />}
 
           <div>
-            <label htmlFor="task-title" className="block text-xs font-medium text-[#525252] mb-2">
+            <label htmlFor="task-title" className="block text-xs font-medium text-[#4b5565] mb-2">
               Title
             </label>
             <input
@@ -545,12 +545,12 @@ export function ProjectDetailPage() {
               value={taskTitle}
               onChange={(e) => setTaskTitle(e.target.value)}
               placeholder="Implement token refresh interceptor"
-              className="w-full h-10 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none focus:ring-2 focus:ring-[#2563eb]/20"
+              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
             />
           </div>
 
           <div>
-            <label htmlFor="task-desc" className="block text-xs font-medium text-[#525252] mb-2">
+            <label htmlFor="task-desc" className="block text-xs font-medium text-[#4b5565] mb-2">
               Description
             </label>
             <textarea
@@ -559,20 +559,20 @@ export function ProjectDetailPage() {
               value={taskDescription}
               onChange={(e) => setTaskDescription(e.target.value)}
               placeholder="Acceptance criteria and implementation notes"
-              className="w-full rounded-lg border border-[#171717]/12 bg-white p-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none focus:ring-2 focus:ring-[#2563eb]/20"
+              className="w-full rounded-lg border border-[#111827]/12 bg-white p-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label htmlFor="task-assignee" className="block text-xs font-medium text-[#525252] mb-2">
+              <label htmlFor="task-assignee" className="block text-xs font-medium text-[#4b5565] mb-2">
                 Assignee
               </label>
               <select
                 id="task-assignee"
                 value={taskAssigneeId}
                 onChange={(e) => setTaskAssigneeId(e.target.value)}
-                className="w-full h-10 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
+                className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
               >
                 <option value="">Unassigned</option>
                 {(project.members || []).map((m) => (
@@ -584,14 +584,14 @@ export function ProjectDetailPage() {
             </div>
 
             <div>
-              <label htmlFor="task-priority" className="block text-xs font-medium text-[#525252] mb-2">
+              <label htmlFor="task-priority" className="block text-xs font-medium text-[#4b5565] mb-2">
                 Priority
               </label>
               <select
                 id="task-priority"
                 value={taskPriority}
                 onChange={(e) => setTaskPriority(e.target.value)}
-                className="w-full h-10 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
+                className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
               >
                 {PRIORITY_OPTIONS.map((p) => (
                   <option key={p} value={p}>
@@ -602,7 +602,7 @@ export function ProjectDetailPage() {
             </div>
 
             <div>
-              <label htmlFor="task-due" className="block text-xs font-medium text-[#525252] mb-2">
+              <label htmlFor="task-due" className="block text-xs font-medium text-[#4b5565] mb-2">
                 Due date
               </label>
               <input
@@ -610,7 +610,7 @@ export function ProjectDetailPage() {
                 type="date"
                 value={taskDueDate}
                 onChange={(e) => setTaskDueDate(e.target.value)}
-                className="w-full h-10 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
+                className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
               />
             </div>
           </div>
@@ -619,14 +619,14 @@ export function ProjectDetailPage() {
             <button
               type="button"
               onClick={() => setTaskOpen(false)}
-              className="h-9 px-4 rounded-lg border border-[#171717]/12 bg-white text-sm font-medium text-[#525252]"
+              className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={creatingTask}
-              className="h-9 px-4 rounded-lg bg-[#171717] text-white text-sm font-medium hover:bg-[#27272a] disabled:opacity-50"
+              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium hover:bg-[#1f2937] disabled:opacity-50"
             >
               {creatingTask ? "Creating" : "Create task"}
             </button>

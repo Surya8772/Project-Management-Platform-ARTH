@@ -26,14 +26,14 @@ export const STATUS_OPTIONS = ["Todo", "In Progress", "Completed"];
 export const PRIORITY_OPTIONS = ["Low", "Medium", "High"];
 
 export const STATUS_DOT_COLOR = {
-  Todo: "bg-[#737373]",
-  "In Progress": "bg-[#2563eb]",
+  Todo: "bg-[#6b7487]",
+  "In Progress": "bg-[#1d4ed8]",
   Completed: "bg-[#16a34a]",
 };
 
 export const PRIORITY_TEXT_COLOR = {
-  Low: "text-[#737373]",
-  Medium: "text-[#525252]",
+  Low: "text-[#6b7487]",
+  Medium: "text-[#4b5565]",
   High: "text-[#dc2626]",
 };
 
