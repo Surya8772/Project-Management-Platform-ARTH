@@ -32,3 +32,9 @@
 .arth-enter {
   animation: arthEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .arth-enter {
+    animation: none;
+  }
+}

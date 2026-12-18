@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useMemo, useState } from "react";
+import { Canvas } from "@react-three/fiber";
 import { Html, OrbitControls } from "@react-three/drei";
 import { CanvasErrorBoundary, isWebGLAvailable } from "../../utils/webgl";
 
@@ -77,16 +77,8 @@ function PolicyPillar({ pillar, onHover }) {
 }
 
 function ArchitecturalCluster({ onHover }) {
-  const groupRef = useRef(null);
-
-  useFrame((_, delta) => {
-    if (groupRef.current) {
-      groupRef.current.rotation.y += delta * 0.14;
-    }
-  });
-
   return (
-    <group ref={groupRef} position={[0, -0.5, 0]}>
+    <group position={[0, -0.5, 0]}>
       <mesh position={[0, 0.03, 0]} receiveShadow>
         <boxGeometry args={[3.4, 0.06, 1.55]} />
         <meshStandardMaterial color="#e2e8f0" roughness={0.78} />
