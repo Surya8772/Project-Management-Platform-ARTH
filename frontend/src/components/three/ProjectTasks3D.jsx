@@ -83,7 +83,7 @@ export function ProjectTasks3D({ tasks = [] }) {
 
   const fallback = (
     <div className="h-64 flex flex-col items-center justify-center rounded-xl border border-[#111827]/8 bg-[#f5f7fa] p-6 text-center">
-      <Box size={18} strokeWidth={1.5} className="text-[#6b7487] mb-2" />
+      <Box size={16} strokeWidth={1.5} className="text-[#6b7487] mb-2" />
       <p className="text-sm font-medium text-[#111827]">Task workflow matrix</p>
       <p className="mt-1 text-xs text-[#6b7487]">
         {tasks.length} tasks organized across Todo, In Progress, and Completed
@@ -94,7 +94,7 @@ export function ProjectTasks3D({ tasks = [] }) {
   if (tasks.length === 0) {
     return (
       <div className="h-64 flex flex-col items-center justify-center rounded-xl border border-[#111827]/8 bg-[#f5f7fa] p-6 text-center">
-        <Box size={18} strokeWidth={1.5} className="text-[#6b7487] mb-2" />
+        <Box size={16} strokeWidth={1.5} className="text-[#6b7487] mb-2" />
         <p className="text-sm font-medium text-[#111827]">No tasks to model</p>
         <p className="mt-1 text-xs text-[#6b7487]">
           Add tasks to inspect priority elevation across workflow lanes

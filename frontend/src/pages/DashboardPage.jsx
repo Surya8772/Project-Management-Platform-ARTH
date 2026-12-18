@@ -125,10 +125,10 @@ export function DashboardPage() {
                 </div>
                 <Link
                   to="/projects"
-                  className="text-xs font-medium text-[#1d4ed8] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-medium text-[#1d4ed8] hover:underline inline-flex items-center gap-2"
                 >
                   <span>All projects</span>
-                  <ArrowUpRight size={14} strokeWidth={1.5} />
+                  <ArrowUpRight size={16} strokeWidth={1.5} />
                 </Link>
               </div>
               <WorkspaceTopology3D projects={projects} tasks={tasks} />

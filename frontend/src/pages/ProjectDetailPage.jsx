@@ -215,7 +215,7 @@ export function ProjectDetailPage() {
       <div className="space-y-4">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4b5565] hover:text-[#111827]"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#4b5565] hover:text-[#111827]"
         >
           <ArrowLeft size={16} strokeWidth={1.5} />
           <span>Back to projects</span>
@@ -234,7 +234,7 @@ export function ProjectDetailPage() {
           to="/projects"
           className="inline-flex items-center gap-2 text-xs font-medium text-[#6b7487] hover:text-[#111827] mb-3"
         >
-          <ArrowLeft size={14} strokeWidth={1.5} />
+          <ArrowLeft size={16} strokeWidth={1.5} />
           <span>Projects</span>
         </Link>
 
@@ -271,7 +271,7 @@ export function ProjectDetailPage() {
                   onClick={openEditModal}
                   className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#111827] inline-flex items-center gap-2 hover:bg-[#eceff4] transition-colors duration-150 ease-arth"
                 >
-                  <Pencil size={15} strokeWidth={1.5} />
+                  <Pencil size={16} strokeWidth={1.5} />
                   <span>Edit project</span>
                 </button>
                 <button
@@ -279,7 +279,7 @@ export function ProjectDetailPage() {
                   onClick={handleDeleteProject}
                   className="h-9 px-4 rounded-lg border border-[#dc2626]/25 bg-white text-sm font-medium text-[#dc2626] inline-flex items-center gap-2 hover:bg-[#dc2626]/5 transition-colors duration-150 ease-arth"
                 >
-                  <Trash2 size={15} strokeWidth={1.5} />
+                  <Trash2 size={16} strokeWidth={1.5} />
                   <span>Delete</span>
                 </button>
               </>
@@ -383,7 +383,7 @@ export function ProjectDetailPage() {
                 }}
                 className="h-8 px-3 rounded-lg border border-[#111827]/12 bg-white text-xs font-medium text-[#111827] inline-flex items-center gap-2 hover:bg-[#eceff4]"
               >
-                <UserPlus size={14} strokeWidth={1.5} />
+                <UserPlus size={16} strokeWidth={1.5} />
                 <span>Add</span>
               </button>
             )}
@@ -409,7 +409,7 @@ export function ProjectDetailPage() {
                     aria-label={`Remove ${member.name}`}
                     className="h-7 w-7 inline-flex items-center justify-center rounded-md text-[#6b7487] hover:bg-[#dc2626]/10 hover:text-[#dc2626] transition-colors duration-150 ease-arth"
                   >
-                    <X size={14} strokeWidth={1.5} />
+                    <X size={16} strokeWidth={1.5} />
                   </button>
                 )}
               </li>

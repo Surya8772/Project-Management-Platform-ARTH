@@ -114,7 +114,7 @@ export function WorkspaceTopology3D({ projects = [], tasks = [] }) {
 
   const fallbackView = (
     <div className="h-72 flex flex-col justify-center items-center rounded-xl border border-[#111827]/8 bg-[#f5f7fa] p-6 text-center">
-      <Box size={18} strokeWidth={1.5} className="text-[#6b7487] mb-2" />
+      <Box size={16} strokeWidth={1.5} className="text-[#6b7487] mb-2" />
       <p className="text-sm font-medium text-[#111827]">Workspace spatial summary</p>
       <p className="mt-1 text-xs text-[#6b7487]">
         {projectNodes.length} visible projects indexed across task states
@@ -125,7 +125,7 @@ export function WorkspaceTopology3D({ projects = [], tasks = [] }) {
   if (projectNodes.length === 0) {
     return (
       <div className="h-72 flex flex-col justify-center items-center rounded-xl border border-[#111827]/8 bg-[#f5f7fa] p-6 text-center">
-        <Box size={18} strokeWidth={1.5} className="text-[#6b7487] mb-2" />
+        <Box size={16} strokeWidth={1.5} className="text-[#6b7487] mb-2" />
         <p className="text-sm font-medium text-[#111827]">No project geometry yet</p>
         <p className="mt-1 text-xs text-[#6b7487]">
           Create a project to visualize task distribution in 3D

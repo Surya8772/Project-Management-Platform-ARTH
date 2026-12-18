@@ -161,7 +161,7 @@ export function TaskDetailPage() {
           to={`/projects/${task.project_id}`}
           className="inline-flex items-center gap-2 text-xs font-medium text-[#6b7487] hover:text-[#111827] mb-3"
         >
-          <ArrowLeft size={14} strokeWidth={1.5} />
+          <ArrowLeft size={16} strokeWidth={1.5} />
           <span>{task.project_name}</span>
         </Link>
 
@@ -203,7 +203,7 @@ export function TaskDetailPage() {
                 onClick={handleDeleteTask}
                 className="h-9 px-3 rounded-lg border border-[#dc2626]/25 bg-white text-sm font-medium text-[#dc2626] inline-flex items-center gap-2 hover:bg-[#dc2626]/5"
               >
-                <Trash2 size={15} strokeWidth={1.5} />
+                <Trash2 size={16} strokeWidth={1.5} />
                 <span>Delete</span>
               </button>
             )}

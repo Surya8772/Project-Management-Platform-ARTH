@@ -236,7 +236,7 @@ export function ProjectsPage() {
                 }}
                 className="h-8 px-3 rounded-lg border border-[#111827]/10 bg-[#f5f7fa] text-xs font-medium text-[#111827] inline-flex items-center gap-2 cursor-grab active:cursor-grabbing hover:bg-[#eceff4] transition-colors duration-150 ease-arth"
               >
-                <GripVertical size={13} strokeWidth={1.5} className="text-[#6b7487]" />
+                <GripVertical size={16} strokeWidth={1.5} className="text-[#6b7487]" />
                 <span>{bp.name}</span>
               </button>
             ))}
@@ -332,7 +332,7 @@ export function ProjectsPage() {
                 </div>
                 <div className="flex items-center gap-4 font-mono text-[#6b7487] tabular-nums">
                   <span className="inline-flex items-center gap-2">
-                    <Users size={14} strokeWidth={1.5} />
+                    <Users size={16} strokeWidth={1.5} />
                     <span>{project.member_count} members</span>
                   </span>
                   <span>{project.task_count} tasks</span>

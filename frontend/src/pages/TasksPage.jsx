@@ -108,7 +108,7 @@ export function TasksPage() {
           </label>
           <div className="relative">
             <Search
-              size={15}
+              size={16}
               strokeWidth={1.5}
               className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7487]"
             />
@@ -266,19 +266,19 @@ export function TasksPage() {
                 type="button"
                 disabled={meta.current_page <= 1}
                 onClick={() => setFilters((prev) => ({ ...prev, page: prev.page - 1 }))}
-                className="h-8 px-3 rounded-lg border border-[#111827]/12 bg-white inline-flex items-center gap-1 disabled:opacity-40 hover:bg-[#eceff4]"
+                className="h-8 px-3 rounded-lg border border-[#111827]/12 bg-white inline-flex items-center gap-2 disabled:opacity-40 hover:bg-[#eceff4]"
               >
-                <ChevronLeft size={14} strokeWidth={1.5} />
+                <ChevronLeft size={16} strokeWidth={1.5} />
                 <span>Previous</span>
               </button>
               <button
                 type="button"
                 disabled={meta.current_page >= meta.total_pages}
                 onClick={() => setFilters((prev) => ({ ...prev, page: prev.page + 1 }))}
-                className="h-8 px-3 rounded-lg border border-[#111827]/12 bg-white inline-flex items-center gap-1 disabled:opacity-40 hover:bg-[#eceff4]"
+                className="h-8 px-3 rounded-lg border border-[#111827]/12 bg-white inline-flex items-center gap-2 disabled:opacity-40 hover:bg-[#eceff4]"
               >
                 <span>Next</span>
-                <ChevronRight size={14} strokeWidth={1.5} />
+                <ChevronRight size={16} strokeWidth={1.5} />
               </button>
             </div>
           </div>
