@@ -41,8 +41,8 @@ export function LoginPage() {
 
   return (
     <div className="min-h-screen bg-[#f5f7fa] flex items-center justify-center p-6 sm:p-8">
-      <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-6 rounded-2xl border border-[#111827]/8 bg-white p-6 sm:p-8 arth-enter">
+      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="lg:col-span-5 rounded-2xl border border-[#111827]/8 bg-white p-6 sm:p-8 arth-enter">
           <div className="flex items-center gap-3 mb-6">
             <div className="h-7 w-7 rounded-md bg-[#111827] text-white flex items-center justify-center">
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -120,7 +120,7 @@ export function LoginPage() {
           </p>
         </div>
 
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-7 space-y-4">
           <AuthArchitectural3D />
           <div className="rounded-xl border border-[#111827]/8 bg-white p-5 space-y-2">
             <p className="text-sm font-medium text-[#111827]">

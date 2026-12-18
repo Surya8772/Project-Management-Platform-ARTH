@@ -102,7 +102,7 @@ export function TasksPage() {
         onSubmit={handleSearchSubmit}
         className="rounded-2xl border border-[#111827]/8 bg-white p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end"
       >
-        <div className="lg:col-span-4">
+        <div className="sm:col-span-2 lg:col-span-4">
           <label htmlFor="task-search" className="block text-xs font-medium text-[#4b5565] mb-2">
             Search
           </label>
@@ -217,8 +217,8 @@ export function TasksPage() {
                   <th className="py-3 px-4">Project</th>
                   <th className="py-3 px-4">Status</th>
                   <th className="py-3 px-4">Priority</th>
-                  <th className="py-3 px-4">Assignee</th>
-                  <th className="py-3 px-4 text-right">Due date</th>
+                  <th className="py-3 px-4 hidden md:table-cell">Assignee</th>
+                  <th className="py-3 px-4 text-right hidden sm:table-cell">Due date</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#111827]/8 text-sm">
@@ -243,10 +243,10 @@ export function TasksPage() {
                     <td className="py-3 px-4">
                       <PriorityTag priority={task.priority} />
                     </td>
-                    <td className="py-3 px-4 text-[#4b5565]">
+                    <td className="py-3 px-4 text-[#4b5565] hidden md:table-cell">
                       {task.assignee ? task.assignee.name : "Unassigned"}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono text-xs text-[#6b7487] tabular-nums">
+                    <td className="py-3 px-4 text-right font-mono text-xs text-[#6b7487] tabular-nums hidden sm:table-cell">
                       {formatDate(task.due_date)}
                     </td>
                   </tr>

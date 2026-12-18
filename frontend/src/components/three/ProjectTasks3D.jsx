@@ -82,7 +82,7 @@ export function ProjectTasks3D({ tasks = [] }) {
   }, [tasks]);
 
   const fallback = (
-    <div className="h-64 flex flex-col items-center justify-center rounded-xl border border-[#111827]/8 bg-[#f5f7fa] p-6 text-center">
+    <div className="h-72 flex flex-col items-center justify-center rounded-xl border border-[#111827]/8 bg-[#f5f7fa] p-6 text-center">
       <Box size={16} strokeWidth={1.5} className="text-[#6b7487] mb-2" />
       <p className="text-sm font-medium text-[#111827]">Task workflow matrix</p>
       <p className="mt-1 text-xs text-[#6b7487]">
@@ -93,7 +93,7 @@ export function ProjectTasks3D({ tasks = [] }) {
 
   if (tasks.length === 0) {
     return (
-      <div className="h-64 flex flex-col items-center justify-center rounded-xl border border-[#111827]/8 bg-[#f5f7fa] p-6 text-center">
+      <div className="h-72 flex flex-col items-center justify-center rounded-xl border border-[#111827]/8 bg-[#f5f7fa] p-6 text-center">
         <Box size={16} strokeWidth={1.5} className="text-[#6b7487] mb-2" />
         <p className="text-sm font-medium text-[#111827]">No tasks to model</p>
         <p className="mt-1 text-xs text-[#6b7487]">
@@ -107,7 +107,7 @@ export function ProjectTasks3D({ tasks = [] }) {
 
   return (
     <div className="space-y-3">
-      <div className="relative h-64 w-full overflow-hidden rounded-xl border border-[#111827]/8 bg-[#f5f7fa]">
+      <div className="relative h-72 w-full overflow-hidden rounded-xl border border-[#111827]/8 bg-[#f5f7fa]">
         <CanvasErrorBoundary fallback={fallback}>
           <Canvas shadows camera={{ position: [0, 3.2, 4.8], fov: 42 }}>
             <color attach="background" args={["#f5f7fa"]} />

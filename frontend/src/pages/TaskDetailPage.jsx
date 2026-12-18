@@ -155,7 +155,7 @@ export function TaskDetailPage() {
   );
 
   return (
-    <div className="space-y-8 arth-enter max-w-4xl">
+    <div className="space-y-8 arth-enter">
       <div>
         <Link
           to={`/projects/${task.project_id}`}
