@@ -339,7 +339,7 @@ export function ProjectDetailPage() {
             <EmptyState
               icon={CheckSquare}
               title="No tasks in this project"
-              description="Create the first task and assign it to a project member."
+              description="Create the first task and assign it to a project member"
             />
           ) : (
             <div className="divide-y divide-[#111827]/8">

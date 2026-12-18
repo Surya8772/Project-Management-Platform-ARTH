@@ -63,7 +63,7 @@ export function DashboardPage() {
         <div>
           <h1 className="text-2xl font-medium tracking-tight text-[#111827]">Dashboard</h1>
           <p className="mt-1 text-sm text-[#4b5565]">
-            Scoped overview across your active projects and assigned work
+            Scoped projects and tasks across your memberships
           </p>
         </div>
         <Link
@@ -86,12 +86,12 @@ export function DashboardPage() {
             <StatCard
               label="Total projects"
               value={stats?.total_projects ?? 0}
-              detail="Member-visible workspaces"
+              detail="Projects you belong to"
             />
             <StatCard
               label="Active projects"
               value={stats?.active_projects ?? 0}
-              detail="With non-completed tasks"
+              detail="With unfinished tasks"
               accent
             />
             <StatCard
@@ -102,7 +102,7 @@ export function DashboardPage() {
             <StatCard
               label="Completed tasks"
               value={stats?.completed_tasks ?? 0}
-              detail="Verified completion policy"
+              detail="Assignee and details verified"
             />
             <StatCard
               label="Pending tasks"
@@ -193,7 +193,7 @@ export function DashboardPage() {
               <EmptyState
                 icon={FolderKanban}
                 title="No projects yet"
-                description="Create your first project to organize tasks and invite collaborators."
+                description="Create your first project to organize tasks and invite collaborators"
                 action={
                   <Link
                     to="/projects"

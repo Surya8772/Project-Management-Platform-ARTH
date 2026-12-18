@@ -196,7 +196,7 @@ export function ProjectsPage() {
         <div>
           <h1 className="text-2xl font-medium tracking-tight text-[#111827]">Projects</h1>
           <p className="mt-1 text-sm text-[#4b5565]">
-            Workspaces where you are an owner or invited member
+            Projects you own or belong to
           </p>
         </div>
         <button
@@ -268,8 +268,8 @@ export function ProjectsPage() {
           <Upload size={16} strokeWidth={1.5} className="shrink-0" />
           <span className="text-xs font-medium">
             {dropCreating
-              ? "Creating project..."
-              : "Drop a blueprint card or project file (.json, .md, .txt) here to create a project"}
+              ? "Creating project"
+              : "Drop a blueprint or .json, .md, .txt file to create a project"}
           </span>
           <input
             ref={fileInputRef}
@@ -289,7 +289,7 @@ export function ProjectsPage() {
         <EmptyState
           icon={FolderKanban}
           title="No projects yet"
-          description="Create a project using the button above or drag and drop a blueprint into the quick-add zone."
+          description="Create a project above or drop a blueprint into the quick-add zone"
           action={
             <button
               type="button"
@@ -319,7 +319,7 @@ export function ProjectsPage() {
                   </span>
                 </div>
                 <p className="mt-2 text-sm text-[#4b5565] line-clamp-2 min-h-10">
-                  {project.description || "No description provided"}
+                  {project.description || "No description"}
                 </p>
               </div>
 
@@ -360,7 +360,7 @@ export function ProjectsPage() {
                 : "border-[#111827]/15 bg-[#f5f7fa] text-[#6b7487]"
             }`}
           >
-            Drop a .json, .md, or .txt file here to prefill fields
+            Drop a .json, .md, or .txt file to prefill
           </div>
 
           <div>

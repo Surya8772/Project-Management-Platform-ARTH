@@ -93,7 +93,7 @@ export function TasksPage() {
       <div>
         <h1 className="text-2xl font-medium tracking-tight text-[#111827]">My tasks</h1>
         <p className="mt-1 text-sm text-[#4b5565]">
-          Search and filter tasks across all projects you belong to
+          Tasks across projects you belong to
         </p>
       </div>
 
@@ -117,7 +117,7 @@ export function TasksPage() {
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search title or description"
+              placeholder="Title or description"
               className="w-full h-9 rounded-lg border border-[#111827]/12 bg-white pl-9 pr-3 text-sm text-[#111827] placeholder:text-[#9ca3af] focus:border-[#1d4ed8] focus:outline-none"
             />
           </div>
@@ -205,7 +205,7 @@ export function TasksPage() {
         <EmptyState
           icon={CheckSquare}
           title="No matching tasks"
-          description="Try clearing filters or create a task inside one of your projects."
+          description="Clear filters or create a task inside a project"
         />
       ) : (
         <div className="rounded-2xl border border-[#111827]/8 bg-white overflow-hidden">
