@@ -18,7 +18,7 @@ const NAV_ITEMS = [
 
 function BrandMark() {
   return (
-    <div className="flex items-center gap-2.5">
+    <div className="flex items-center gap-3">
       <div className="h-7 w-7 rounded-md bg-[#171717] text-white flex items-center justify-center">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <rect x="2" y="2" width="5" height="5" stroke="currentColor" strokeWidth="1.5" />
@@ -44,7 +44,7 @@ export function AppLayout() {
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between p-4">
       <div>
-        <div className="flex items-center justify-between px-2 pb-6 pt-1">
+        <div className="flex items-center justify-between px-2 pt-2">
           <BrandMark />
           <button
             type="button"
@@ -56,7 +56,7 @@ export function AppLayout() {
           </button>
         </div>
 
-        <p className="px-2 pb-2 text-xs font-medium text-[#737373]">Workspace</p>
+        <p className="px-2 mt-6 mb-2 text-xs font-medium text-[#737373]">Workspace</p>
         <nav className="space-y-1" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -66,14 +66,16 @@ export function AppLayout() {
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `h-9 px-2.5 rounded-lg flex items-center gap-2.5 text-sm font-medium transition-colors duration-150 ease-arth ${
+                  `h-9 px-2 rounded-lg flex items-center gap-2 text-sm font-medium transition-colors duration-150 ease-arth ${
                     isActive
                       ? "bg-[#f4f4f5] text-[#171717] border border-[#171717]/8"
                       : "text-[#525252] hover:bg-[#f4f4f5]/70 hover:text-[#171717]"
                   }`
                 }
               >
-                <Icon size={16} strokeWidth={1.5} className="shrink-0 text-[#737373]" />
+                <span className="w-5 flex items-center justify-center shrink-0">
+                  <Icon size={16} strokeWidth={1.5} className="text-[#737373]" />
+                </span>
                 <span>{item.label}</span>
               </NavLink>
             );
@@ -82,16 +84,18 @@ export function AppLayout() {
       </div>
 
       <div className="border-t border-[#171717]/8 pt-4 space-y-2">
-        <div className="px-2.5 py-1.5">
+        <div className="p-2">
           <p className="text-sm font-medium text-[#171717] truncate">{user?.name}</p>
           <p className="text-xs text-[#737373] truncate">{user?.email}</p>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full h-9 px-2.5 rounded-lg flex items-center gap-2.5 text-sm font-medium text-[#525252] hover:bg-[#f4f4f5] hover:text-[#171717] transition-colors duration-150 ease-arth focus:outline-none focus:ring-2 focus:ring-[#2563eb]/40"
+          className="w-full h-9 px-2 rounded-lg flex items-center gap-2 text-sm font-medium text-[#525252] hover:bg-[#f4f4f5] hover:text-[#171717] transition-colors duration-150 ease-arth focus:outline-none focus:ring-2 focus:ring-[#2563eb]/40"
         >
-          <LogOut size={16} strokeWidth={1.5} className="shrink-0 text-[#737373]" />
+          <span className="w-5 flex items-center justify-center shrink-0">
+            <LogOut size={16} strokeWidth={1.5} className="text-[#737373]" />
+          </span>
           <span>Logout</span>
         </button>
       </div>
@@ -122,7 +126,7 @@ export function AppLayout() {
 
       {/* Main viewport */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="h-14 border-b border-[#171717]/8 bg-white px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30">
+        <header className="h-14 border-b border-[#171717]/8 bg-white px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -138,13 +142,13 @@ export function AppLayout() {
           </div>
           <div className="flex items-center gap-3">
             <span className="hidden sm:inline text-xs text-[#737373]">{user?.email}</span>
-            <span className="h-7 px-2.5 rounded-md border border-[#171717]/8 bg-[#fafafa] text-xs font-medium text-[#171717] inline-flex items-center">
+            <span className="h-7 px-3 rounded-md border border-[#171717]/8 bg-[#fafafa] text-xs font-medium text-[#171717] inline-flex items-center">
               {user?.name}
             </span>
           </div>
         </header>
 
-        <main className="flex-1 px-4 sm:px-8 py-6 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 px-6 sm:px-8 py-6 max-w-[1440px] w-full mx-auto">
           <Outlet />
         </main>
       </div>

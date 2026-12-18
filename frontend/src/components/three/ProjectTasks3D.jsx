@@ -49,7 +49,7 @@ function TaskBlock({ task, position, color, onSelect }) {
 
       {hovered && (
         <Html position={[0, height + 0.35, 0]} center distanceFactor={8}>
-          <div className="pointer-events-none whitespace-nowrap rounded-lg border border-[#171717]/15 bg-white px-2.5 py-1.5 text-xs shadow-sm">
+          <div className="pointer-events-none whitespace-nowrap rounded-lg border border-[#171717]/15 bg-white px-3 py-2 text-xs shadow-sm">
             <p className="font-medium text-[#171717] max-w-[180px] truncate">{task.title}</p>
             <p className="font-mono text-[11px] text-[#525252]">
               {task.priority} · {task.assignee ? task.assignee.name : "Unassigned"}
@@ -82,7 +82,7 @@ export function ProjectTasks3D({ tasks = [] }) {
   }, [tasks]);
 
   const fallback = (
-    <div className="h-[240px] flex flex-col items-center justify-center rounded-xl border border-[#171717]/8 bg-[#fafafa] p-6 text-center">
+    <div className="h-64 flex flex-col items-center justify-center rounded-xl border border-[#171717]/8 bg-[#fafafa] p-6 text-center">
       <Box size={18} strokeWidth={1.5} className="text-[#737373] mb-2" />
       <p className="text-sm font-medium text-[#171717]">Task workflow matrix</p>
       <p className="mt-1 text-xs text-[#737373]">
@@ -93,7 +93,7 @@ export function ProjectTasks3D({ tasks = [] }) {
 
   if (tasks.length === 0) {
     return (
-      <div className="h-[220px] flex flex-col items-center justify-center rounded-xl border border-[#171717]/8 bg-[#fafafa] p-6 text-center">
+      <div className="h-64 flex flex-col items-center justify-center rounded-xl border border-[#171717]/8 bg-[#fafafa] p-6 text-center">
         <Box size={18} strokeWidth={1.5} className="text-[#737373] mb-2" />
         <p className="text-sm font-medium text-[#171717]">No tasks to model</p>
         <p className="mt-1 text-xs text-[#737373]">
@@ -106,8 +106,8 @@ export function ProjectTasks3D({ tasks = [] }) {
   if (!webglSupported) return fallback;
 
   return (
-    <div className="space-y-2.5">
-      <div className="relative h-[260px] w-full overflow-hidden rounded-xl border border-[#171717]/8 bg-[#fafafa]">
+    <div className="space-y-3">
+      <div className="relative h-64 w-full overflow-hidden rounded-xl border border-[#171717]/8 bg-[#fafafa]">
         <CanvasErrorBoundary fallback={fallback}>
           <Canvas shadows camera={{ position: [0, 3.2, 4.8], fov: 42 }}>
             <color attach="background" args={["#fafafa"]} />
@@ -142,22 +142,22 @@ export function ProjectTasks3D({ tasks = [] }) {
           </Canvas>
         </CanvasErrorBoundary>
 
-        <div className="pointer-events-none absolute left-3 bottom-3 rounded-md border border-[#171717]/8 bg-white/95 px-2.5 py-1 text-xs text-[#525252]">
+        <div className="pointer-events-none absolute left-3 bottom-3 rounded-md border border-[#171717]/8 bg-white/95 px-3 py-1 text-xs text-[#525252]">
           Height = priority (Low / Medium / High) · click block to open task
         </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#525252]">
         <div className="flex items-center gap-4">
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-2">
             <span className="h-2 w-2 rounded-sm bg-[#737373]" />
             <span>Todo lane (left)</span>
           </span>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-2">
             <span className="h-2 w-2 rounded-sm bg-[#2563eb]" />
             <span>In Progress (center)</span>
           </span>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-2">
             <span className="h-2 w-2 rounded-sm bg-[#16a34a]" />
             <span>Completed (right)</span>
           </span>

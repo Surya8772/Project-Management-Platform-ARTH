@@ -72,7 +72,7 @@ function ProjectColumn({ project, position, onHover, onClick }) {
 
       {hovered && (
         <Html position={[0, cursorY + 0.45, 0]} center distanceFactor={8}>
-          <div className="pointer-events-none whitespace-nowrap rounded-lg border border-[#171717]/15 bg-white px-2.5 py-1.5 text-xs shadow-sm">
+          <div className="pointer-events-none whitespace-nowrap rounded-lg border border-[#171717]/15 bg-white px-3 py-2 text-xs shadow-sm">
             <p className="font-medium text-[#171717]">{project.name}</p>
             <p className="font-mono text-[11px] text-[#525252] tabular-nums">
               {project.todo} todo · {project.inProgress} active · {project.completed} done
@@ -113,7 +113,7 @@ export function WorkspaceTopology3D({ projects = [], tasks = [] }) {
   }, [projects, tasks]);
 
   const fallbackView = (
-    <div className="h-[300px] flex flex-col justify-center items-center rounded-xl border border-[#171717]/8 bg-[#fafafa] p-6 text-center">
+    <div className="h-72 flex flex-col justify-center items-center rounded-xl border border-[#171717]/8 bg-[#fafafa] p-6 text-center">
       <Box size={18} strokeWidth={1.5} className="text-[#737373] mb-2" />
       <p className="text-sm font-medium text-[#171717]">Workspace spatial summary</p>
       <p className="mt-1 text-xs text-[#737373]">
@@ -124,7 +124,7 @@ export function WorkspaceTopology3D({ projects = [], tasks = [] }) {
 
   if (projectNodes.length === 0) {
     return (
-      <div className="h-[300px] flex flex-col justify-center items-center rounded-xl border border-[#171717]/8 bg-[#fafafa] p-6 text-center">
+      <div className="h-72 flex flex-col justify-center items-center rounded-xl border border-[#171717]/8 bg-[#fafafa] p-6 text-center">
         <Box size={18} strokeWidth={1.5} className="text-[#737373] mb-2" />
         <p className="text-sm font-medium text-[#171717]">No project geometry yet</p>
         <p className="mt-1 text-xs text-[#737373]">
@@ -143,7 +143,7 @@ export function WorkspaceTopology3D({ projects = [], tasks = [] }) {
 
   return (
     <div className="space-y-3">
-      <div className="relative h-[300px] w-full overflow-hidden rounded-xl border border-[#171717]/8 bg-[#fafafa]">
+      <div className="relative h-72 w-full overflow-hidden rounded-xl border border-[#171717]/8 bg-[#fafafa]">
         <CanvasErrorBoundary fallback={fallbackView}>
           <Canvas shadows camera={{ position: [3.6, 3.2, 4.4], fov: 42 }}>
             <color attach="background" args={["#fafafa"]} />
@@ -176,7 +176,7 @@ export function WorkspaceTopology3D({ projects = [], tasks = [] }) {
           </Canvas>
         </CanvasErrorBoundary>
 
-        <div className="pointer-events-none absolute left-3 bottom-3 rounded-md border border-[#171717]/8 bg-white/95 px-2.5 py-1 text-xs text-[#525252]">
+        <div className="pointer-events-none absolute left-3 bottom-3 rounded-md border border-[#171717]/8 bg-white/95 px-3 py-1 text-xs text-[#525252]">
           {hoveredProject
             ? `${hoveredProject.name} — click column to open`
             : "Drag to orbit · click a project column to inspect"}
@@ -184,15 +184,15 @@ export function WorkspaceTopology3D({ projects = [], tasks = [] }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-4 text-xs text-[#525252]">
-        <span className="inline-flex items-center gap-1.5">
+        <span className="inline-flex items-center gap-2">
           <span className="h-2 w-2 rounded-sm bg-[#737373]" />
           <span>Todo</span>
         </span>
-        <span className="inline-flex items-center gap-1.5">
+        <span className="inline-flex items-center gap-2">
           <span className="h-2 w-2 rounded-sm bg-[#2563eb]" />
           <span>In Progress</span>
         </span>
-        <span className="inline-flex items-center gap-1.5">
+        <span className="inline-flex items-center gap-2">
           <span className="h-2 w-2 rounded-sm bg-[#16a34a]" />
           <span>Completed</span>
         </span>

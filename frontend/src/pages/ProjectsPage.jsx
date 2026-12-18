@@ -191,7 +191,7 @@ export function ProjectsPage() {
   }
 
   return (
-    <div className="space-y-6 arth-enter">
+    <div className="space-y-8 arth-enter">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-medium tracking-tight text-[#171717]">Projects</h1>
@@ -213,11 +213,11 @@ export function ProjectsPage() {
       </div>
 
       {/* Drag-and-drop project creation zone */}
-      <section className="rounded-2xl border border-[#171717]/8 bg-white p-4 sm:p-5 space-y-4">
+      <section className="rounded-2xl border border-[#171717]/8 bg-white p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-medium text-[#171717]">Quick add via drag and drop</h2>
-            <p className="text-xs text-[#737373]">
+            <p className="mt-1 text-xs text-[#737373]">
               Drag a starter blueprint or drop a .json, .md, or .txt project spec file
             </p>
           </div>
@@ -234,7 +234,7 @@ export function ProjectsPage() {
                   setFormError("");
                   setCreateOpen(true);
                 }}
-                className="h-8 px-2.5 rounded-lg border border-[#171717]/10 bg-[#fafafa] text-xs font-medium text-[#171717] inline-flex items-center gap-1.5 cursor-grab active:cursor-grabbing hover:bg-[#f4f4f5] transition-colors duration-150 ease-arth"
+                className="h-8 px-3 rounded-lg border border-[#171717]/10 bg-[#fafafa] text-xs font-medium text-[#171717] inline-flex items-center gap-2 cursor-grab active:cursor-grabbing hover:bg-[#f4f4f5] transition-colors duration-150 ease-arth"
               >
                 <GripVertical size={13} strokeWidth={1.5} className="text-[#737373]" />
                 <span>{bp.name}</span>
@@ -318,12 +318,12 @@ export function ProjectsPage() {
                     #{project.id}
                   </span>
                 </div>
-                <p className="mt-2 text-sm text-[#525252] line-clamp-2 min-h-[40px]">
+                <p className="mt-2 text-sm text-[#525252] line-clamp-2 min-h-10">
                   {project.description || "No description provided"}
                 </p>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-[#171717]/8 space-y-2 text-xs text-[#525252]">
+              <div className="mt-4 pt-4 border-t border-[#171717]/8 space-y-2 text-xs text-[#525252]">
                 <div className="flex items-center justify-between">
                   <span className="truncate">Owner: {project.owner?.name}</span>
                   <span className="font-mono text-[#737373] tabular-nums">
@@ -331,7 +331,7 @@ export function ProjectsPage() {
                   </span>
                 </div>
                 <div className="flex items-center gap-4 font-mono text-[#737373] tabular-nums">
-                  <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-2">
                     <Users size={14} strokeWidth={1.5} />
                     <span>{project.member_count} members</span>
                   </span>
@@ -364,7 +364,7 @@ export function ProjectsPage() {
           </div>
 
           <div>
-            <label htmlFor="proj-name" className="block text-xs font-medium text-[#525252] mb-1.5">
+            <label htmlFor="proj-name" className="block text-xs font-medium text-[#525252] mb-2">
               Project name
             </label>
             <input
@@ -378,7 +378,7 @@ export function ProjectsPage() {
           </div>
 
           <div>
-            <label htmlFor="proj-desc" className="block text-xs font-medium text-[#525252] mb-1.5">
+            <label htmlFor="proj-desc" className="block text-xs font-medium text-[#525252] mb-2">
               Description
             </label>
             <textarea

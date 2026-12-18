@@ -89,7 +89,7 @@ export function TasksPage() {
   }
 
   return (
-    <div className="space-y-6 arth-enter">
+    <div className="space-y-8 arth-enter">
       <div>
         <h1 className="text-2xl font-medium tracking-tight text-[#171717]">My tasks</h1>
         <p className="mt-1 text-sm text-[#525252]">
@@ -100,10 +100,10 @@ export function TasksPage() {
       {/* Filters bar */}
       <form
         onSubmit={handleSearchSubmit}
-        className="rounded-2xl border border-[#171717]/8 bg-white p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end"
+        className="rounded-2xl border border-[#171717]/8 bg-white p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end"
       >
         <div className="lg:col-span-4">
-          <label htmlFor="task-search" className="block text-xs font-medium text-[#525252] mb-1">
+          <label htmlFor="task-search" className="block text-xs font-medium text-[#525252] mb-2">
             Search
           </label>
           <div className="relative">
@@ -124,14 +124,14 @@ export function TasksPage() {
         </div>
 
         <div className="lg:col-span-2">
-          <label htmlFor="filter-status" className="block text-xs font-medium text-[#525252] mb-1">
+          <label htmlFor="filter-status" className="block text-xs font-medium text-[#525252] mb-2">
             Status
           </label>
           <select
             id="filter-status"
             value={filters.status}
             onChange={(e) => applyFilter({ status: e.target.value })}
-            className="w-full h-9 rounded-lg border border-[#171717]/12 bg-white px-2.5 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
+            className="w-full h-9 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
           >
             <option value="">All statuses</option>
             {STATUS_OPTIONS.map((s) => (
@@ -143,14 +143,14 @@ export function TasksPage() {
         </div>
 
         <div className="lg:col-span-2">
-          <label htmlFor="filter-priority" className="block text-xs font-medium text-[#525252] mb-1">
+          <label htmlFor="filter-priority" className="block text-xs font-medium text-[#525252] mb-2">
             Priority
           </label>
           <select
             id="filter-priority"
             value={filters.priority}
             onChange={(e) => applyFilter({ priority: e.target.value })}
-            className="w-full h-9 rounded-lg border border-[#171717]/12 bg-white px-2.5 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
+            className="w-full h-9 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
           >
             <option value="">All priorities</option>
             {PRIORITY_OPTIONS.map((p) => (
@@ -162,14 +162,14 @@ export function TasksPage() {
         </div>
 
         <div className="lg:col-span-2">
-          <label htmlFor="filter-project" className="block text-xs font-medium text-[#525252] mb-1">
+          <label htmlFor="filter-project" className="block text-xs font-medium text-[#525252] mb-2">
             Project
           </label>
           <select
             id="filter-project"
             value={filters.project_id}
             onChange={(e) => applyFilter({ project_id: e.target.value })}
-            className="w-full h-9 rounded-lg border border-[#171717]/12 bg-white px-2.5 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
+            className="w-full h-9 rounded-lg border border-[#171717]/12 bg-white px-3 text-sm text-[#171717] focus:border-[#2563eb] focus:outline-none"
           >
             <option value="">All projects</option>
             {projects.map((p) => (
@@ -266,7 +266,7 @@ export function TasksPage() {
                 type="button"
                 disabled={meta.current_page <= 1}
                 onClick={() => setFilters((prev) => ({ ...prev, page: prev.page - 1 }))}
-                className="h-8 px-2.5 rounded-lg border border-[#171717]/12 bg-white inline-flex items-center gap-1 disabled:opacity-40 hover:bg-[#f4f4f5]"
+                className="h-8 px-3 rounded-lg border border-[#171717]/12 bg-white inline-flex items-center gap-1 disabled:opacity-40 hover:bg-[#f4f4f5]"
               >
                 <ChevronLeft size={14} strokeWidth={1.5} />
                 <span>Previous</span>
@@ -275,7 +275,7 @@ export function TasksPage() {
                 type="button"
                 disabled={meta.current_page >= meta.total_pages}
                 onClick={() => setFilters((prev) => ({ ...prev, page: prev.page + 1 }))}
-                className="h-8 px-2.5 rounded-lg border border-[#171717]/12 bg-white inline-flex items-center gap-1 disabled:opacity-40 hover:bg-[#f4f4f5]"
+                className="h-8 px-3 rounded-lg border border-[#171717]/12 bg-white inline-flex items-center gap-1 disabled:opacity-40 hover:bg-[#f4f4f5]"
               >
                 <span>Next</span>
                 <ChevronRight size={14} strokeWidth={1.5} />

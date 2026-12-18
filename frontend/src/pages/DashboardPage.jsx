@@ -58,7 +58,7 @@ export function DashboardPage() {
   }, [loadDashboard]);
 
   return (
-    <div className="space-y-6 arth-enter">
+    <div className="space-y-8 arth-enter">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-medium tracking-tight text-[#171717]">Dashboard</h1>
@@ -152,7 +152,7 @@ export function DashboardPage() {
               ) : (
                 <ul className="divide-y divide-[#171717]/8">
                   {tasks.slice(0, 6).map((task) => (
-                    <li key={task.id} className="py-3 first:pt-0 last:pb-0">
+                    <li key={task.id} className="py-3">
                       <Link
                         to={`/tasks/${task.id}`}
                         className="group flex items-start justify-between gap-3"
@@ -161,7 +161,7 @@ export function DashboardPage() {
                           <p className="text-sm font-medium text-[#171717] truncate group-hover:text-[#2563eb] transition-colors duration-150 ease-arth">
                             {task.title}
                           </p>
-                          <p className="mt-0.5 text-xs text-[#737373] truncate">
+                          <p className="mt-1 text-xs text-[#737373] truncate">
                             {task.project_name}
                           </p>
                         </div>
@@ -209,7 +209,7 @@ export function DashboardPage() {
                   <Link
                     key={project.id}
                     to={`/projects/${project.id}`}
-                    className="rounded-xl border border-[#171717]/8 bg-[#fafafa] p-4 hover:bg-white hover:border-[#171717]/15 transition-colors duration-150 ease-arth"
+                    className="rounded-xl border border-[#171717]/8 bg-[#fafafa] p-5 hover:bg-white hover:border-[#171717]/15 transition-colors duration-150 ease-arth"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="text-sm font-medium text-[#171717] truncate">
@@ -219,10 +219,10 @@ export function DashboardPage() {
                         {project.task_count} tasks
                       </span>
                     </div>
-                    <p className="mt-1.5 text-xs text-[#525252] line-clamp-2 min-h-[32px]">
+                    <p className="mt-2 text-xs text-[#525252] line-clamp-2 min-h-8">
                       {project.description || "No description"}
                     </p>
-                    <div className="mt-3 pt-3 border-t border-[#171717]/8 flex items-center justify-between text-xs text-[#737373]">
+                    <div className="mt-4 pt-3 border-t border-[#171717]/8 flex items-center justify-between text-xs text-[#737373]">
                       <span className="truncate">Owner: {project.owner?.name}</span>
                       <span className="font-mono tabular-nums">{formatDate(project.created_at)}</span>
                     </div>
