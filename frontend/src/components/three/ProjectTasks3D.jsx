@@ -51,7 +51,7 @@ function TaskBlock({ task, position, color, onSelect }) {
         <Html position={[0, height + 0.35, 0]} center distanceFactor={8}>
           <div className="pointer-events-none whitespace-nowrap rounded-lg border border-[#111827]/15 bg-white px-3 py-2 text-xs shadow-sm">
             <p className="font-medium text-[#111827] max-w-[180px] truncate">{task.title}</p>
-            <p className="font-mono text-[11px] text-[#4b5565]">
+            <p className="font-mono text-xs text-[#4b5565]">
               {task.priority} · {task.assignee ? task.assignee.name : "Unassigned"}
             </p>
           </div>

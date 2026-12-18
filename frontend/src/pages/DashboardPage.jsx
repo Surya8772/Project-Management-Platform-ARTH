@@ -16,7 +16,7 @@ function StatCard({ label, value, detail, accent = false }) {
     <div className="rounded-xl border border-[#111827]/8 bg-white p-5 flex flex-col justify-between">
       <p className="text-xs font-medium text-[#6b7487]">{label}</p>
       <p
-        className={`mt-3 text-3xl font-medium tracking-tight tabular-nums ${
+        className={`mt-3 text-3xl leading-none font-medium tabular-nums ${
           accent ? "text-[#1d4ed8]" : "text-[#111827]"
         }`}
       >
@@ -61,7 +61,7 @@ export function DashboardPage() {
     <div className="space-y-8 arth-enter">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-medium tracking-tight text-[#111827]">Dashboard</h1>
+          <h1 className="text-[28px] leading-[1.15] font-medium text-[#111827]">Dashboard</h1>
           <p className="mt-1 text-sm text-[#4b5565]">
             Scoped projects and tasks across your memberships
           </p>

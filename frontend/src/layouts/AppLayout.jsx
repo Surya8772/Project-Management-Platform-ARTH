@@ -26,7 +26,7 @@ function BrandMark() {
           <rect x="2" y="9" width="5" height="5" fill="currentColor" />
         </svg>
       </div>
-      <span className="text-base font-semibold tracking-tight text-[#111827]">ARTH</span>
+      <span className="text-base font-semibold leading-none text-[#111827]">ARTH</span>
     </div>
   );
 }

@@ -240,7 +240,7 @@ export function ProjectDetailPage() {
 
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 max-w-2xl">
-            <h1 className="text-2xl font-medium tracking-tight text-[#111827]">
+            <h1 className="text-[28px] leading-[1.15] font-medium text-[#111827]">
               {project.name}
             </h1>
             <p className="mt-1 text-sm text-[#4b5565]">
@@ -294,21 +294,21 @@ export function ProjectDetailPage() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="rounded-xl border border-[#111827]/8 bg-white p-5">
           <p className="text-xs text-[#6b7487]">Total tasks</p>
-          <p className="mt-2 text-2xl font-medium tabular-nums text-[#111827]">{summary.total}</p>
+          <p className="mt-2 text-[28px] leading-none font-medium tabular-nums text-[#111827]">{summary.total}</p>
         </div>
         <div className="rounded-xl border border-[#111827]/8 bg-white p-5">
           <p className="text-xs text-[#6b7487]">Todo</p>
-          <p className="mt-2 text-2xl font-medium tabular-nums text-[#111827]">{summary.todo}</p>
+          <p className="mt-2 text-[28px] leading-none font-medium tabular-nums text-[#111827]">{summary.todo}</p>
         </div>
         <div className="rounded-xl border border-[#111827]/8 bg-white p-5">
           <p className="text-xs text-[#6b7487]">In Progress</p>
-          <p className="mt-2 text-2xl font-medium tabular-nums text-[#111827]">
+          <p className="mt-2 text-[28px] leading-none font-medium tabular-nums text-[#111827]">
             {summary.in_progress}
           </p>
         </div>
         <div className="rounded-xl border border-[#111827]/8 bg-white p-5">
           <p className="text-xs text-[#6b7487]">Completed</p>
-          <p className="mt-2 text-2xl font-medium tabular-nums text-[#111827]">
+          <p className="mt-2 text-[28px] leading-none font-medium tabular-nums text-[#111827]">
             {summary.completed}
           </p>
         </div>
@@ -396,7 +396,7 @@ export function ProjectDetailPage() {
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-medium text-[#111827] truncate">{member.name}</p>
                     {member.is_owner && (
-                      <span className="font-mono text-[11px] text-[#1d4ed8]">Owner</span>
+                      <span className="font-mono text-xs text-[#1d4ed8]">Owner</span>
                     )}
                   </div>
                   <p className="text-xs text-[#6b7487] truncate">{member.email}</p>

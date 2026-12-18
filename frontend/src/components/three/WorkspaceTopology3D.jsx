@@ -74,7 +74,7 @@ function ProjectColumn({ project, position, onHover, onClick }) {
         <Html position={[0, cursorY + 0.45, 0]} center distanceFactor={8}>
           <div className="pointer-events-none whitespace-nowrap rounded-lg border border-[#111827]/15 bg-white px-3 py-2 text-xs shadow-sm">
             <p className="font-medium text-[#111827]">{project.name}</p>
-            <p className="font-mono text-[11px] text-[#4b5565] tabular-nums">
+            <p className="font-mono text-xs text-[#4b5565] tabular-nums">
               {project.todo} todo · {project.inProgress} active · {project.completed} done
             </p>
           </div>

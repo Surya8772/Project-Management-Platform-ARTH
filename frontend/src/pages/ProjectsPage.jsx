@@ -194,7 +194,7 @@ export function ProjectsPage() {
     <div className="space-y-8 arth-enter">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-medium tracking-tight text-[#111827]">Projects</h1>
+          <h1 className="text-[28px] leading-[1.15] font-medium text-[#111827]">Projects</h1>
           <p className="mt-1 text-sm text-[#4b5565]">
             Projects you own or belong to
           </p>

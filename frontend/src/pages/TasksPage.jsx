@@ -91,7 +91,7 @@ export function TasksPage() {
   return (
     <div className="space-y-8 arth-enter">
       <div>
-        <h1 className="text-2xl font-medium tracking-tight text-[#111827]">My tasks</h1>
+        <h1 className="text-[28px] leading-[1.15] font-medium text-[#111827]">My tasks</h1>
         <p className="mt-1 text-sm text-[#4b5565]">
           Tasks across projects you belong to
         </p>

@@ -174,7 +174,7 @@ export function TaskDetailPage() {
                 Task #{task.id}
               </span>
             </div>
-            <h1 className="mt-2 text-2xl font-medium tracking-tight text-[#111827]">
+            <h1 className="mt-2 text-[28px] leading-[1.15] font-medium text-[#111827]">
               {task.title}
             </h1>
           </div>
