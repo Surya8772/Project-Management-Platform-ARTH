@@ -66,9 +66,9 @@ export function AppLayout() {
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `h-9 px-2 rounded-lg flex items-center gap-2 text-sm font-medium transition-colors duration-150 ease-arth ${
+                  `h-9 px-2 rounded-lg flex items-center gap-2 text-sm font-medium transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40 ${
                     isActive
-                      ? "bg-[#eceff4] text-[#111827] border border-[#111827]/8"
+                      ? "bg-[#eceff4] text-[#111827] border border-[#111827]/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
                       : "text-[#4b5565] hover:bg-[#eceff4]/70 hover:text-[#111827]"
                   }`
                 }
@@ -131,7 +131,7 @@ export function AppLayout() {
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden h-8 w-8 inline-flex items-center justify-center rounded-lg border border-[#111827]/8 text-[#4b5565] hover:bg-[#eceff4]"
+              className="lg:hidden h-8 w-8 inline-flex items-center justify-center rounded-lg border border-[#111827]/8 text-[#4b5565] hover:bg-[#eceff4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
               aria-label="Open navigation"
             >
               <Menu size={16} strokeWidth={1.5} />

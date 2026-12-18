@@ -27,14 +27,19 @@ export function Modal({ open, onClose, title, children, maxWidth = "max-w-lg" })
       >
         <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#111827]/8">
           <h2 className="text-base font-medium text-[#111827]">{title}</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close dialog"
-            className="h-8 w-8 inline-flex items-center justify-center rounded-lg text-[#6b7487] hover:bg-[#eceff4] hover:text-[#111827] transition-colors duration-150 ease-arth focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/40"
-          >
-            <X size={16} strokeWidth={1.5} />
-          </button>
+          <div className="flex items-center gap-2">
+            <kbd className="hidden sm:inline-flex items-center rounded border border-[#111827]/12 bg-[#f5f7fa] px-1.5 py-0.5 font-mono text-xs text-[#6b7487]">
+              Esc
+            </kbd>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close dialog"
+              className="h-8 w-8 inline-flex items-center justify-center rounded-lg text-[#6b7487] hover:bg-[#eceff4] hover:text-[#111827] transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
+            >
+              <X size={16} strokeWidth={1.5} />
+            </button>
+          </div>
         </div>
         <div className="pt-4">{children}</div>
       </div>

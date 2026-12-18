@@ -3,8 +3,8 @@ import { PRIORITY_TEXT_COLOR, STATUS_DOT_COLOR } from "../utils/formatters";
 export function StatusBadge({ status }) {
   const dotClass = STATUS_DOT_COLOR[status] || "bg-[#6b7487]";
   return (
-    <span className="inline-flex items-center gap-2 rounded-md border border-[#111827]/8 bg-[#f5f7fa] px-2 py-1 text-xs font-medium text-[#111827]">
-      <span className={`h-1.5 w-1.5 rounded-full ${dotClass}`} />
+    <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-[#111827]/8 bg-[#f5f7fa] px-2 py-1 text-xs font-medium text-[#111827]">
+      <span className={`h-1.5 w-1.5 rounded-sm ${dotClass}`} />
       <span>{status}</span>
     </span>
   );

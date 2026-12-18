@@ -118,7 +118,7 @@ export function TasksPage() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Title or description"
-              className="w-full h-9 rounded-lg border border-[#111827]/12 bg-white pl-9 pr-3 text-sm text-[#111827] placeholder:text-[#9ca3af] focus:border-[#1d4ed8] focus:outline-none"
+              className="w-full h-9 rounded-lg border border-[#111827]/12 bg-white pl-9 pr-3 text-sm text-[#111827] placeholder:text-[#9ca3af] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
             />
           </div>
         </div>
@@ -131,7 +131,7 @@ export function TasksPage() {
             id="filter-status"
             value={filters.status}
             onChange={(e) => applyFilter({ status: e.target.value })}
-            className="w-full h-9 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
+            className="w-full h-9 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
           >
             <option value="">All statuses</option>
             {STATUS_OPTIONS.map((s) => (
@@ -150,7 +150,7 @@ export function TasksPage() {
             id="filter-priority"
             value={filters.priority}
             onChange={(e) => applyFilter({ priority: e.target.value })}
-            className="w-full h-9 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
+            className="w-full h-9 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
           >
             <option value="">All priorities</option>
             {PRIORITY_OPTIONS.map((p) => (
@@ -169,7 +169,7 @@ export function TasksPage() {
             id="filter-project"
             value={filters.project_id}
             onChange={(e) => applyFilter({ project_id: e.target.value })}
-            className="w-full h-9 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
+            className="w-full h-9 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
           >
             <option value="">All projects</option>
             {projects.map((p) => (
@@ -183,14 +183,14 @@ export function TasksPage() {
         <div className="lg:col-span-2 flex items-center gap-2">
           <button
             type="submit"
-            className="flex-1 h-9 px-3 rounded-lg bg-[#111827] text-white text-sm font-medium hover:bg-[#1f2937]"
+            className="flex-1 h-9 px-3 rounded-lg bg-[#111827] text-white text-sm font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(17,24,39,0.05)] hover:bg-[#1f2937] transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
           >
             Apply
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="h-9 px-3 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565] hover:bg-[#eceff4]"
+            className="h-9 px-3 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565] hover:bg-[#eceff4] transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
           >
             Reset
           </button>
@@ -266,7 +266,7 @@ export function TasksPage() {
                 type="button"
                 disabled={meta.current_page <= 1}
                 onClick={() => setFilters((prev) => ({ ...prev, page: prev.page - 1 }))}
-                className="h-8 px-3 rounded-lg border border-[#111827]/12 bg-white inline-flex items-center gap-2 disabled:opacity-40 hover:bg-[#eceff4]"
+                className="h-8 px-3 rounded-lg border border-[#111827]/12 bg-white inline-flex items-center gap-2 disabled:opacity-40 hover:bg-[#eceff4] transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
               >
                 <ChevronLeft size={16} strokeWidth={1.5} />
                 <span>Previous</span>
@@ -275,7 +275,7 @@ export function TasksPage() {
                 type="button"
                 disabled={meta.current_page >= meta.total_pages}
                 onClick={() => setFilters((prev) => ({ ...prev, page: prev.page + 1 }))}
-                className="h-8 px-3 rounded-lg border border-[#111827]/12 bg-white inline-flex items-center gap-2 disabled:opacity-40 hover:bg-[#eceff4]"
+                className="h-8 px-3 rounded-lg border border-[#111827]/12 bg-white inline-flex items-center gap-2 disabled:opacity-40 hover:bg-[#eceff4] transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
               >
                 <span>Next</span>
                 <ChevronRight size={16} strokeWidth={1.5} />

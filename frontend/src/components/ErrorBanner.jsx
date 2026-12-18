@@ -16,7 +16,7 @@ export function ErrorBanner({ message, onDismiss }) {
         <button
           type="button"
           onClick={onDismiss}
-          className="text-xs font-medium text-[#dc2626] hover:underline shrink-0"
+          className="text-xs font-medium text-[#dc2626] hover:underline shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dc2626]/40"
         >
           Dismiss
         </button>

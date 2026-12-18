@@ -105,7 +105,7 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full h-10 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center justify-center gap-2 hover:bg-[#1f2937] disabled:opacity-50 transition-colors duration-150 ease-arth focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/40"
+              className="w-full h-10 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center justify-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(17,24,39,0.05)] hover:bg-[#1f2937] disabled:opacity-50 transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
             >
               <span>{submitting ? "Signing in" : "Sign in"}</span>
               <ArrowRight size={16} strokeWidth={1.5} />

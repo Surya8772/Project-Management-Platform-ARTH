@@ -258,7 +258,7 @@ export function ProjectDetailPage() {
                 setTaskError("");
                 setTaskOpen(true);
               }}
-              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center gap-2 hover:bg-[#1f2937] transition-colors duration-150 ease-arth"
+              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(17,24,39,0.05)] hover:bg-[#1f2937] transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
             >
               <Plus size={16} strokeWidth={1.5} />
               <span>New task</span>
@@ -269,7 +269,7 @@ export function ProjectDetailPage() {
                 <button
                   type="button"
                   onClick={openEditModal}
-                  className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#111827] inline-flex items-center gap-2 hover:bg-[#eceff4] transition-colors duration-150 ease-arth"
+                  className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#111827] inline-flex items-center gap-2 hover:bg-[#eceff4] transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
                 >
                   <Pencil size={16} strokeWidth={1.5} />
                   <span>Edit project</span>
@@ -277,7 +277,7 @@ export function ProjectDetailPage() {
                 <button
                   type="button"
                   onClick={handleDeleteProject}
-                  className="h-9 px-4 rounded-lg border border-[#dc2626]/25 bg-white text-sm font-medium text-[#dc2626] inline-flex items-center gap-2 hover:bg-[#dc2626]/5 transition-colors duration-150 ease-arth"
+                  className="h-9 px-4 rounded-lg border border-[#dc2626]/25 bg-white text-sm font-medium text-[#dc2626] inline-flex items-center gap-2 hover:bg-[#dc2626]/5 transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dc2626]/40"
                 >
                   <Trash2 size={16} strokeWidth={1.5} />
                   <span>Delete</span>
@@ -292,21 +292,21 @@ export function ProjectDetailPage() {
 
       {/* Summary strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="rounded-xl border border-[#111827]/8 bg-white p-5">
+        <div className="rounded-xl border border-[#111827]/8 bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
           <p className="text-xs text-[#6b7487]">Total tasks</p>
           <p className="mt-2 text-[28px] leading-none font-medium tabular-nums text-[#111827]">{summary.total}</p>
         </div>
-        <div className="rounded-xl border border-[#111827]/8 bg-white p-5">
+        <div className="rounded-xl border border-[#111827]/8 bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
           <p className="text-xs text-[#6b7487]">Todo</p>
           <p className="mt-2 text-[28px] leading-none font-medium tabular-nums text-[#111827]">{summary.todo}</p>
         </div>
-        <div className="rounded-xl border border-[#111827]/8 bg-white p-5">
+        <div className="rounded-xl border border-[#111827]/8 bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
           <p className="text-xs text-[#6b7487]">In Progress</p>
           <p className="mt-2 text-[28px] leading-none font-medium tabular-nums text-[#111827]">
             {summary.in_progress}
           </p>
         </div>
-        <div className="rounded-xl border border-[#111827]/8 bg-white p-5">
+        <div className="rounded-xl border border-[#111827]/8 bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
           <p className="text-xs text-[#6b7487]">Completed</p>
           <p className="mt-2 text-[28px] leading-none font-medium tabular-nums text-[#111827]">
             {summary.completed}
@@ -381,7 +381,7 @@ export function ProjectDetailPage() {
                   setMemberError("");
                   setMemberOpen(true);
                 }}
-                className="h-8 px-3 rounded-lg border border-[#111827]/12 bg-white text-xs font-medium text-[#111827] inline-flex items-center gap-2 hover:bg-[#eceff4]"
+                className="h-8 px-3 rounded-lg border border-[#111827]/12 bg-white text-xs font-medium text-[#111827] inline-flex items-center gap-2 hover:bg-[#eceff4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
               >
                 <UserPlus size={16} strokeWidth={1.5} />
                 <span>Add</span>
@@ -407,7 +407,7 @@ export function ProjectDetailPage() {
                     type="button"
                     onClick={() => handleRemoveMember(member)}
                     aria-label={`Remove ${member.name}`}
-                    className="h-7 w-7 inline-flex items-center justify-center rounded-md text-[#6b7487] hover:bg-[#dc2626]/10 hover:text-[#dc2626] transition-colors duration-150 ease-arth"
+                    className="h-7 w-7 inline-flex items-center justify-center rounded-md text-[#6b7487] hover:bg-[#dc2626]/10 hover:text-[#dc2626] transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dc2626]/40"
                   >
                     <X size={16} strokeWidth={1.5} />
                   </button>
@@ -450,14 +450,14 @@ export function ProjectDetailPage() {
             <button
               type="button"
               onClick={() => setEditOpen(false)}
-              className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565]"
+              className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565] hover:bg-[#eceff4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={savingProject}
-              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium hover:bg-[#1f2937] disabled:opacity-50"
+              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(17,24,39,0.05)] hover:bg-[#1f2937] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
             >
               {savingProject ? "Saving" : "Save changes"}
             </button>
@@ -477,8 +477,8 @@ export function ProjectDetailPage() {
                 setMemberMode("email");
                 setMemberValue("");
               }}
-              className={`h-7 px-3 rounded-md text-xs font-medium ${
-                memberMode === "email" ? "bg-white text-[#111827] shadow-sm" : "text-[#4b5565]"
+              className={`h-7 px-3 rounded text-xs font-medium transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40 ${
+                memberMode === "email" ? "bg-white text-[#111827] shadow-[0_1px_2px_rgba(17,24,39,0.05)]" : "text-[#4b5565]"
               }`}
             >
               By email
@@ -489,8 +489,8 @@ export function ProjectDetailPage() {
                 setMemberMode("user_id");
                 setMemberValue("");
               }}
-              className={`h-7 px-3 rounded-md text-xs font-medium ${
-                memberMode === "user_id" ? "bg-white text-[#111827] shadow-sm" : "text-[#4b5565]"
+              className={`h-7 px-3 rounded text-xs font-medium transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40 ${
+                memberMode === "user_id" ? "bg-white text-[#111827] shadow-[0_1px_2px_rgba(17,24,39,0.05)]" : "text-[#4b5565]"
               }`}
             >
               By user ID
@@ -515,14 +515,14 @@ export function ProjectDetailPage() {
             <button
               type="button"
               onClick={() => setMemberOpen(false)}
-              className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565]"
+              className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565] hover:bg-[#eceff4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={addingMember}
-              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium hover:bg-[#1f2937] disabled:opacity-50"
+              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(17,24,39,0.05)] hover:bg-[#1f2937] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
             >
               {addingMember ? "Adding" : "Add member"}
             </button>
@@ -572,7 +572,7 @@ export function ProjectDetailPage() {
                 id="task-assignee"
                 value={taskAssigneeId}
                 onChange={(e) => setTaskAssigneeId(e.target.value)}
-                className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
+                className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
               >
                 <option value="">Unassigned</option>
                 {(project.members || []).map((m) => (
@@ -591,7 +591,7 @@ export function ProjectDetailPage() {
                 id="task-priority"
                 value={taskPriority}
                 onChange={(e) => setTaskPriority(e.target.value)}
-                className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
+                className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
               >
                 {PRIORITY_OPTIONS.map((p) => (
                   <option key={p} value={p}>
@@ -610,7 +610,7 @@ export function ProjectDetailPage() {
                 type="date"
                 value={taskDueDate}
                 onChange={(e) => setTaskDueDate(e.target.value)}
-                className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
+                className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
               />
             </div>
           </div>
@@ -619,14 +619,14 @@ export function ProjectDetailPage() {
             <button
               type="button"
               onClick={() => setTaskOpen(false)}
-              className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565]"
+              className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565] hover:bg-[#eceff4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={creatingTask}
-              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium hover:bg-[#1f2937] disabled:opacity-50"
+              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(17,24,39,0.05)] hover:bg-[#1f2937] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
             >
               {creatingTask ? "Creating" : "Create task"}
             </button>

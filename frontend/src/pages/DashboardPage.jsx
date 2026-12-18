@@ -11,15 +11,11 @@ import { projectService } from "../services/projectService";
 import { taskService } from "../services/taskService";
 import { extractApiError, formatDate } from "../utils/formatters";
 
-function StatCard({ label, value, detail, accent = false }) {
+function StatCard({ label, value, detail }) {
   return (
-    <div className="rounded-xl border border-[#111827]/8 bg-white p-5 flex flex-col justify-between">
+    <div className="rounded-xl border border-[#111827]/8 bg-white p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
       <p className="text-xs font-medium text-[#6b7487]">{label}</p>
-      <p
-        className={`mt-3 text-3xl leading-none font-medium tabular-nums ${
-          accent ? "text-[#1d4ed8]" : "text-[#111827]"
-        }`}
-      >
+      <p className="mt-3 text-[28px] leading-none font-medium tabular-nums text-[#111827]">
         {value}
       </p>
       <p className="mt-2 text-xs text-[#6b7487]">{detail}</p>
@@ -68,7 +64,7 @@ export function DashboardPage() {
         </div>
         <Link
           to="/projects"
-          className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center gap-2 hover:bg-[#1f2937] transition-colors duration-150 ease-arth"
+          className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(17,24,39,0.05)] hover:bg-[#1f2937] transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
         >
           <Plus size={16} strokeWidth={1.5} />
           <span>New project</span>
@@ -81,34 +77,43 @@ export function DashboardPage() {
         <LoadingSkeleton rows={5} />
       ) : (
         <>
-          {/* 5 required stat cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            <StatCard
-              label="Total projects"
-              value={stats?.total_projects ?? 0}
-              detail="Projects you belong to"
-            />
-            <StatCard
-              label="Active projects"
-              value={stats?.active_projects ?? 0}
-              detail="With unfinished tasks"
-              accent
-            />
-            <StatCard
-              label="Total tasks"
-              value={stats?.total_tasks ?? 0}
-              detail="Across all your projects"
-            />
-            <StatCard
-              label="Completed tasks"
-              value={stats?.completed_tasks ?? 0}
-              detail="Assignee and details verified"
-            />
-            <StatCard
-              label="Pending tasks"
-              value={stats?.pending_tasks ?? 0}
-              detail="Todo and In Progress"
-            />
+          {/* 1 + 4 focal stat band (all 5 metrics visible) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div className="lg:col-span-4 rounded-2xl border border-[#111827]/10 bg-white p-6 flex flex-col justify-between shadow-[0_1px_2px_rgba(17,24,39,0.05)]">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-medium text-[#6b7487]">Active projects</p>
+                <span className="font-mono text-xs text-[#1d4ed8] tabular-nums">
+                  {stats?.active_projects ?? 0} / {stats?.total_projects ?? 0}
+                </span>
+              </div>
+              <p className="my-4 text-[32px] leading-none font-medium tabular-nums text-[#1d4ed8]">
+                {stats?.active_projects ?? 0}
+              </p>
+              <p className="text-xs text-[#6b7487]">With unfinished tasks</p>
+            </div>
+
+            <div className="lg:col-span-8 grid grid-cols-2 gap-4">
+              <StatCard
+                label="Total projects"
+                value={stats?.total_projects ?? 0}
+                detail="Projects you belong to"
+              />
+              <StatCard
+                label="Total tasks"
+                value={stats?.total_tasks ?? 0}
+                detail="Across all your projects"
+              />
+              <StatCard
+                label="Completed tasks"
+                value={stats?.completed_tasks ?? 0}
+                detail="Assignee and details verified"
+              />
+              <StatCard
+                label="Pending tasks"
+                value={stats?.pending_tasks ?? 0}
+                detail="Todo and In Progress"
+              />
+            </div>
           </div>
 
           {/* 3D Topology (2/3) + Recent tasks (1/3) */}
@@ -197,7 +202,7 @@ export function DashboardPage() {
                 action={
                   <Link
                     to="/projects"
-                    className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center gap-2 hover:bg-[#1f2937]"
+                    className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(17,24,39,0.05)] hover:bg-[#1f2937] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
                   >
                     <span>Go to projects</span>
                   </Link>

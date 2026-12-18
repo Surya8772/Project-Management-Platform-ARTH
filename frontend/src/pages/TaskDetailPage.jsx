@@ -188,7 +188,7 @@ export function TaskDetailPage() {
               disabled={saving}
               value={task.status}
               onChange={(e) => handleQuickStatusChange(e.target.value)}
-              className="h-9 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm font-medium text-[#111827] focus:border-[#1d4ed8] focus:outline-none disabled:opacity-50"
+              className="h-9 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm font-medium text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20 disabled:opacity-50"
             >
               {STATUS_OPTIONS.map((s) => (
                 <option key={s} value={s}>
@@ -201,7 +201,7 @@ export function TaskDetailPage() {
               <button
                 type="button"
                 onClick={handleDeleteTask}
-                className="h-9 px-3 rounded-lg border border-[#dc2626]/25 bg-white text-sm font-medium text-[#dc2626] inline-flex items-center gap-2 hover:bg-[#dc2626]/5"
+                className="h-9 px-3 rounded-lg border border-[#dc2626]/25 bg-white text-sm font-medium text-[#dc2626] inline-flex items-center gap-2 hover:bg-[#dc2626]/5 transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dc2626]/40"
               >
                 <Trash2 size={16} strokeWidth={1.5} />
                 <span>Delete</span>
@@ -293,7 +293,7 @@ export function TaskDetailPage() {
               id="detail-assignee"
               value={assigneeId}
               onChange={(e) => setAssigneeId(e.target.value)}
-              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
+              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
             >
               <option value="">Unassigned</option>
               {members.map((m) => (
@@ -312,7 +312,7 @@ export function TaskDetailPage() {
               id="detail-status"
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
+              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
             >
               {STATUS_OPTIONS.map((s) => (
                 <option key={s} value={s}>
@@ -330,7 +330,7 @@ export function TaskDetailPage() {
               id="detail-priority"
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
-              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
+              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
             >
               {PRIORITY_OPTIONS.map((p) => (
                 <option key={p} value={p}>
@@ -349,7 +349,7 @@ export function TaskDetailPage() {
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none"
+              className="w-full h-10 rounded-lg border border-[#111827]/12 bg-white px-3 text-sm text-[#111827] focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
             />
           </div>
         </div>
@@ -358,7 +358,7 @@ export function TaskDetailPage() {
           <button
             type="submit"
             disabled={saving}
-            className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium hover:bg-[#1f2937] disabled:opacity-50"
+            className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(17,24,39,0.05)] hover:bg-[#1f2937] disabled:opacity-50 transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
           >
             {saving ? "Saving" : "Save changes"}
           </button>

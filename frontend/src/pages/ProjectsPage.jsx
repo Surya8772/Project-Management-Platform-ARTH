@@ -205,7 +205,7 @@ export function ProjectsPage() {
             setFormError("");
             setCreateOpen(true);
           }}
-          className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center gap-2 hover:bg-[#1f2937] transition-colors duration-150 ease-arth focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/40"
+          className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(17,24,39,0.05)] hover:bg-[#1f2937] transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
         >
           <Plus size={16} strokeWidth={1.5} />
           <span>New project</span>
@@ -234,7 +234,7 @@ export function ProjectsPage() {
                   setFormError("");
                   setCreateOpen(true);
                 }}
-                className="h-8 px-3 rounded-lg border border-[#111827]/10 bg-[#f5f7fa] text-xs font-medium text-[#111827] inline-flex items-center gap-2 cursor-grab active:cursor-grabbing hover:bg-[#eceff4] transition-colors duration-150 ease-arth"
+                className="h-8 px-3 rounded-lg border border-[#111827]/10 bg-[#f5f7fa] text-xs font-medium text-[#111827] inline-flex items-center gap-2 cursor-grab active:cursor-grabbing hover:bg-[#eceff4] transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
               >
                 <GripVertical size={16} strokeWidth={1.5} className="text-[#6b7487]" />
                 <span>{bp.name}</span>
@@ -259,7 +259,7 @@ export function ProjectsPage() {
               fileInputRef.current?.click();
             }
           }}
-          className={`rounded-xl border border-dashed px-4 py-5 flex flex-col sm:flex-row items-center justify-center gap-3 text-center cursor-pointer transition-colors duration-150 ease-arth ${
+          className={`rounded-lg border border-dashed px-4 py-5 flex flex-col sm:flex-row items-center justify-center gap-3 text-center cursor-pointer transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40 ${
             dropActive
               ? "border-[#1d4ed8] bg-[#eff6ff]/70 text-[#1d4ed8]"
               : "border-[#111827]/15 bg-[#f5f7fa] text-[#4b5565] hover:bg-[#eceff4]/70"
@@ -294,7 +294,7 @@ export function ProjectsPage() {
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center gap-2 hover:bg-[#1f2937]"
+              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium inline-flex items-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(17,24,39,0.05)] hover:bg-[#1f2937] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
             >
               <Plus size={16} strokeWidth={1.5} />
               <span>Create project</span>
@@ -307,7 +307,7 @@ export function ProjectsPage() {
             <Link
               key={project.id}
               to={`/projects/${project.id}`}
-              className="rounded-2xl border border-[#111827]/8 bg-white p-5 flex flex-col justify-between hover:border-[#111827]/20 transition-colors duration-150 ease-arth"
+              className="rounded-2xl border border-[#111827]/8 bg-white p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(17,24,39,0.04)] hover:border-[#111827]/20 hover:shadow-[0_1px_2px_rgba(17,24,39,0.06)] transition-colors duration-150 ease-arth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
@@ -395,14 +395,14 @@ export function ProjectsPage() {
             <button
               type="button"
               onClick={() => setCreateOpen(false)}
-              className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565] hover:bg-[#eceff4]"
+              className="h-9 px-4 rounded-lg border border-[#111827]/12 bg-white text-sm font-medium text-[#4b5565] hover:bg-[#eceff4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={creating}
-              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium hover:bg-[#1f2937] disabled:opacity-50"
+              className="h-9 px-4 rounded-lg bg-[#111827] text-white text-sm font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(17,24,39,0.05)] hover:bg-[#1f2937] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8]/40"
             >
               {creating ? "Creating" : "Create project"}
             </button>
